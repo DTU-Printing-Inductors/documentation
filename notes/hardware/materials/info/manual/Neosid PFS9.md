@@ -17,7 +17,7 @@ MOQ: 1 kg
 Price: 150 eur/kg
 Status: Waiting for info
 Datasheet: "[[Neosid_PFS9.pdf]]"
-Lead time: n/a
+Lead time: in stock
 Processing instructions: n/a
 Functionality: Soft magnetic
 Permeability geometry: " d28/22 t4.8mm and d28/22mm t1.1mm"

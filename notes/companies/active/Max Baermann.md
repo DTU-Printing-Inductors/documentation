@@ -18,16 +18,19 @@ Contacts:
 Other emails:
 Quotes - rfq@max-baermann.de
 Purchasing - purchasing@max-baermann.de
+
+Used in [[canadaMagneticFluxGuides2026]]
 ## Investigation
 | Time       | Action                                                                                                                                   |
 | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
 | 09/11/2026 | Found soft magnetic services, but don't seem to sell the pellets directly. Also have graphite compound which could be highly conductive. |
 ## Communication
 
-| Timestamp        | Status   | Who? | Type            | Summary                                                                                                          | Email link                                                                    |
-| ---------------- | -------- | ---- | --------------- | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| 14:26 09/11/2026 | Waiting  | Me   | Initial inquiry | Asking if they provide soft magnetic pellets, ask for info for the soft magnetic material and graphite compound. | ![[Soft-magnetic and graphite compounds as granulate – inquiry from DTU.msg]] |
-| 14:26 09/11/2026 | Recieved | Them | Email           | Automatic response                                                                                               | n/a<br>                                                                       |
+| Timestamp        | Status    | Who? | Type            | Summary                                                                                                          | Email link                                                                    |
+| ---------------- | --------- | ---- | --------------- | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| 14:26 09/11/2026 | Waiting   | Me   | Initial inquiry | Asking if they provide soft magnetic pellets, ask for info for the soft magnetic material and graphite compound. | ![[Soft-magnetic and graphite compounds as granulate – inquiry from DTU.msg]] |
+| 14:26 09/11/2026 | Recieved  | Them | Email           | Automatic response                                                                                               | n/a<br>                                                                       |
+| 9:30 23/11/2026  | Picked up | Me   | Phone call      | They claimed they offer soft magnetic compounds, but when I asked for datasheets, they hung up.                  | Phone call                                                                    |
 
 ## Initial inquiry
 "Dear Max Baermann Team,

@@ -4,7 +4,7 @@ tags:
 Company type: Manufacturer
 Location: Germany
 Website: https://www.barlog.de/
-Group: Polymer supplier
+Group: Magnetic compound supplier
 Found:
   - Soft magnetic pellets
   - Thermally conductive

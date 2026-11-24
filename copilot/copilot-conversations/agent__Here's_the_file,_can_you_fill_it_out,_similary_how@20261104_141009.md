@@ -6,8 +6,8 @@ sessionId: "1970f75e-7002-453a-86c3-7ae43e8a4792"
 topic: "Here's the file, can you fill it out, similary how i did oth…"
 tags:
   - copilot-conversation
-usage: '{"usedTokens":756035,"contextWindow":1000000,"inputTokens":2,"outputTokens":8,"cacheReadTokens":753424,"cacheWriteTokens":2601,"updatedAt":1795083237268}'
-lastAccessedAt: 1794833625736
+usage: '{"usedTokens":842122,"contextWindow":1000000,"inputTokens":4,"outputTokens":287,"cacheReadTokens":839071,"cacheWriteTokens":2760,"updatedAt":1795423069096}'
+lastAccessedAt: 1795421386098
 ---
 
 **user**: Here's the file, can you fill it out, similary how i did other company files, here's the email conversation "Thanks for providing the details. If I run into issues, I’ll let you know.
@@ -2694,7 +2694,7 @@ If you meant to add a different material, the file may have been saved under the
 [Timestamp: 2026/11/13 13:56:18]
 
 **user**: I've added new materials, as thermally conductive and electrically insulative, do the workflow
-[Timestamp: 2026/11/16 13:54:08]
+[Timestamp: 2026/11/16 13:54:10]
 
 **ai**: `datasheets/new/` is empty, so there was nothing to parse. Let me check whether the files landed somewhere else:The files are there now. They were probably still syncing through OneDrive a moment ago. Parsing the 10 RTP PDFs:**10 RTP Company draft notes are in `info/validate/`**, ready for review in `Validation.base`.
 - **Run:** parsing took 166 s, with no OCR retries and no duplicates.
@@ -2723,7 +2723,7 @@ If you meant to add a different material, the file may have been saved under the
 - **PA66 grades** process at 277–299 °C.
 
 When you validate them, I'll approve the notes and add these 10 to the Products list in [[Plastics.com]], with "Thermally conductive" added to its Found list.
-[Timestamp: 2026/11/16 13:54:08]
+[Timestamp: 2026/11/16 13:54:39]
 
 **user**: The supplier is not Plastics.com it's RTP. I corrected, and validated
 [Timestamp: 2026/11/16 14:00:54]
@@ -2737,7 +2737,7 @@ The 6 electrically conductive RTP notes from 12 November still have the same mis
 - **[[Plastics.com]]** lists those 6 under Products, and I set its Found to "Electrically conductive" and ticked Scraped because of them.
 
 Should I correct those 6 to match the format you used on the new ones, and remove them from Plastics.com?
-[Timestamp: 2026/11/16 14:00:54]
+[Timestamp: 2026/11/16 14:01:02]
 
 **user**: Now I added electrically conductive from RTP
 [Timestamp: 2026/11/16 14:03:01]
@@ -2769,7 +2769,7 @@ Should I correct those 6 to match the format you used on the new ones, and remov
 - **RTP 199 X 104849 A** is also titled only "Thermally conductive", although its datasheet gives < 10⁻¹ Ω·m, so it does conduct electricity.
 - **"<" values** are upper bounds stored as the bound value, so the real resistivity is that or lower. RTP 799 X 116773 gives a range, which I stored as the arithmetic mean like before. Each note body says which applies.
 - **Units:** Ω·cm was converted to Ω·m (÷100).
-[Timestamp: 2026/11/16 14:03:01]
+[Timestamp: 2026/11/16 14:03:07]
 
 **user**: I approve
 [Timestamp: 2026/11/16 14:07:02]
@@ -2777,7 +2777,7 @@ Should I correct those 6 to match the format you used on the new ones, and remov
 **ai**: I've approved all 14 RTP notes. They're in `info/AI` with `Status: Identified`, and `info/validate/` is empty. They'll show up in `Electrically conductive materials.base`, including RTP 1399 X 137162 J.
 
 One thing from 16 November is still open: the 6 older RTP electrically conductive notes still list `Supplier: "[[Plastics.com]]"`, and they're listed under Products in [[Plastics.com]]. Should I change them to `RTP` like the newer ones and remove them from Plastics.com?
-[Timestamp: 2026/11/16 14:07:02]
+[Timestamp: 2026/11/16 14:07:09]
 
 **user**: I want to create an evaluation matrix in bases, where each property will have a value and then will be multiplied by a weight which is the same for the whole property and then i will want to calculate the total score in the end. And then also have like explanation for each property. How can I achieve this, do I need kinda like a configuration file, where I input the weights for the properties, and then also explain the scores there as well?
 [Timestamp: 2026/11/19 11:06:11]
@@ -2841,7 +2841,7 @@ If you want, I can set it up:
 - create the rubric note with a draft scoring scale for you to adjust
 
 You'd then fill in the scores and tune the weights. What weights would you start with, or should I use equal weights for now?
-[Timestamp: 2026/11/19 11:06:11]
+[Timestamp: 2026/11/19 11:06:35]
 
 **user**: Can't I have one criteria file where there are the weights, and then the base fetches them?
 [Timestamp: 2026/11/19 11:08:57]
@@ -2885,7 +2885,7 @@ That gives you exactly what you asked for:
 - **Matching names:** criterion names have to match exactly between the weight properties ("W Cost"), the score properties ("Cost") and the formulas. If you add a criterion, all three places need it.
 
 Should I set it up? I'd create the criteria note with equal weights and a draft rubric to edit. Then I'd add empty score properties to the 6 category notes and write the formulas into the base. You'd open the base once to confirm the totals calculate.
-[Timestamp: 2026/11/19 11:08:57]
+[Timestamp: 2026/11/19 11:09:05]
 
 **user**: Alright, make the criteria file, and then make so that the weight is used when calculating the total score.
 [Timestamp: 2026/11/19 11:10:48]
@@ -2913,7 +2913,7 @@ The totals then appear automatically.
 **If the Total Score column shows nothing or an error** once there are scores, that means `file(…).properties` isn't supported in your Obsidian version. In that case I'll move the weights into the base as plain numbers. Two other things to keep stable:
 - **The criteria note name:** if you rename or move it, the path in the base's `crit` formula has to change too.
 - **Criterion names:** they have to match in three places (the `W …` weight, the score property and the base formulas). If you add or rename a criterion, I need to update all three.
-[Timestamp: 2026/11/19 11:10:48]
+[Timestamp: 2026/11/19 11:11:03]
 
 **user**: Can I swap the rows with collumns, in this base?
 [Timestamp: 2026/11/19 11:13:45]
@@ -2925,4 +2925,405 @@ The totals then appear automatically.
 3. **A generated table (fully transposed, static).** A small script could read the category notes and write a markdown table with criteria as rows and categories as columns, plus weight and total rows. It looks exactly how you want and is good for exporting to a paper or slides. The downside is that it doesn't update live; you'd re-run it after changing scores, like the material plot.
 
 **My recommendation:** keep the table as it is for scoring and sorting. Add a **Cards view** if the issue is readability. Use option 3 if you need the transposed table as a figure or document. Which do you want?
-[Timestamp: 2026/11/19 11:13:45]
+[Timestamp: 2026/11/19 11:13:57]
+
+**user**: Make sure the weights are working appropriately, rename the weights, so they match the properties
+[Timestamp: 2026/11/20 11:23:42]
+
+**ai**: The weights are renamed and the base reads them under the new names. I can't run Bases outside Obsidian, so open the base and compare against the totals below.
+
+**Changes:**
+- **Criteria note:** the weights are now named exactly like the score properties:
+  - `Compatibility with PA: 0.5`
+  - `Process simplicity: 1`
+  - `Implementation simplicity: 0.75`
+  - `Conductivity: 0.75`
+
+  I also updated the explanation text, which still mentioned the `W …` names.
+- **Base formulas:**
+  - **Weights:** each weight is read by its new name.
+  - **Missing weights:** you'd removed the weights for Cost, Adaption maturity and Availability, but the formulas still asked for them, which could break the total. A criterion with no weight in the criteria note now counts as 0 and is left out of the total, so you can switch a criterion on or off just by adding or removing its weight.
+- **Unchanged:** your display names (Bonding to PA, Deposition physics, Material availability), column order, filter and sorting.
+
+**Expected totals** with your current weights and scores, worked out by hand (Σ weight × score / Σ weights, where the weights sum to 3.0):
+
+| Category | PA (0.5) | Process (1) | Impl. (0.75) | Cond. (0.75) | Total |
+| --- | --- | --- | --- | --- | --- |
+| Low-melt alloy hybrids | 5 | 5 | 4 | 2 | **4.00** |
+| Metal-filled polymers | 5 | 5 | 5 | 1 | **4.00** |
+| Cured inks and pastes | 3 | 3 | 5 | 3 | **3.50** |
+| Liquid metals | 3 | 1 | 5 | 4 | **3.08** |
+| Low-melt alloy filaments | 3 | 1 | 1 | 5 | **2.33** |
+| Sintered metals | – | – | – | – | blank (no scores yet) |
+
+If the Total Score column shows these numbers, the weights work. To double-check, change one weight (e.g. Conductivity to 2) and the totals should shift right away. If the column is blank or shows an error, your Obsidian version doesn't support reading another note's properties with `file(…)`, and I'll move the weights into the base instead.
+
+**The display names in the base differ from what the properties measure.** "Process simplicity" is shown as *Deposition physics* and "Implementation simplicity" as *Material availability*. The weights and scores follow the property names, so that's fine for the calculation. But if those columns now mean something different, renaming the properties themselves would keep the rubric, weights and columns consistent. Tell me if you want that.
+[Timestamp: 2026/11/20 11:24:06]
+
+**user**: Okey, i've made the weights, make the total score use the weights for the value and sum toghether, and basically calculate the score
+[Timestamp: 2026/11/20 11:34:03]
+
+**user**: Can you tell me why the formula does not work, don't update it I want to create it myself
+[Timestamp: 2026/11/20 11:35:24]
+
+**ai**: I didn't change anything. Your formula is:
+
+```
+total: this.Conductivity*note["W Conductivity"]
+```
+
+It has three problems:
+
+**1. `this` and `note` are swapped.**
+- `note` (or a bare property name) means **the row**, i.e. the category note being scored. The score lives there, so the score should be `note["Conductivity"]`.
+- `this` means **the file the base is shown in**, not the row. So `this.Conductivity` doesn't read the category's score at all.
+- `note["W Conductivity"]` looks for a weight on the category note, which has none. The weights live in the criteria note.
+
+**2. `this` changes depending on where you open the base.**
+- **Embedded in the criteria note:** `this` is the criteria note, so `this["W Conductivity"]` *would* find the weight there. That's a neat trick.
+- **Opened as the `.base` file directly:** `this` is the base file itself, which has no weights, and the formula breaks.
+
+To read the weights reliably from anywhere, use the `crit` formula you already have: `formula.crit.properties["W Conductivity"]`.
+
+**3. Your scores are stored as text.** The category notes have `Conductivity: "3"` in quotes, so it's a string, not a number. Multiplying text gives nothing useful. Wrap it as `number(note["Conductivity"])`, or remove the quotes in the notes. In Obsidian's property panel, set the property type to Number.
+
+**Other things that will trip you up when you build the full sum:**
+- **The other formulas use outdated names.** `w_pa`, `w_process` and the rest still look for weights called "Compatibility with PA", "Process simplicity" and so on. You've since renamed the weights to `W Bonding to PA`, `W Deposition physics`, `W Material availability`, `W Conductivity` and `W Hardware readiness`. So all the `w_*` formulas currently return 0. They don't affect `total` right now, but they will if you reuse them.
+- **Weight names don't match score names.** The weights use the *display* names (Bonding to PA, Deposition physics, Material availability), but the scores on the category notes still use the *underlying* property names (Compatibility with PA, Process simplicity, Implementation simplicity). That's fine as long as each weight is paired with the right score in the formula. Just don't assume the names line up.
+- **`W Hardware readiness` is empty.** It counts as no value, so multiplying by it gives nothing. Give it a number, or skip it with `if(...)`.
+- **Two smaller notes:**
+  - **Sorting:** the view sorts by Total ascending (lowest first) now. That's fine if it's intentional.
+  - **Missing scores:** Sintered metals has no scores yet, so its total will be empty either way.
+
+**Pattern for one term,** to repeat for each criterion and add together:
+`number(note["Conductivity"]) * number(formula.crit.properties["W Conductivity"])`
+
+Divide the sum by the sum of the weights if you want a weighted average on the 1–5 scale rather than a plain weighted sum.
+[Timestamp: 2026/11/20 11:36:00]
+
+**user**: Help me out, what should the formula be, and I want it to return "Pass" if the sintering is needed, don't put it but just give me the formula
+[Timestamp: 2026/11/20 11:45:18]
+
+**ai**: Here are formulas you can paste into the `formulas:` section of the base. I've kept the `crit` line you already have, and the weight formulas pair each weight with its score property. The column to show in the table is `total`.
+
+```yaml
+formulas:
+  crit: file("notes/hardware/AM feedstock map/State of the art/State-of-the-art evaluation criteria.md")
+
+  # weights from the criteria note (empty weight -> 0, so that criterion is ignored)
+  w_bonding: if(formula.crit.properties["W Bonding to PA"], number(formula.crit.properties["W Bonding to PA"]), 0)
+  w_deposition: if(formula.crit.properties["W Deposition physics"], number(formula.crit.properties["W Deposition physics"]), 0)
+  w_availability: if(formula.crit.properties["W Material availability"], number(formula.crit.properties["W Material availability"]), 0)
+  w_conductivity: if(formula.crit.properties["W Conductivity"], number(formula.crit.properties["W Conductivity"]), 0)
+  w_hardware: if(formula.crit.properties["W Hardware readiness"], number(formula.crit.properties["W Hardware readiness"]), 0)
+
+  # weight x score, summed (empty score -> contributes nothing)
+  weighted_sum: if(note["Compatibility with PA"], number(note["Compatibility with PA"]) * formula.w_bonding, 0) + if(note["Process simplicity"], number(note["Process simplicity"]) * formula.w_deposition, 0) + if(note["Implementation simplicity"], number(note["Implementation simplicity"]) * formula.w_availability, 0) + if(note["Conductivity"], number(note["Conductivity"]) * formula.w_conductivity, 0) + if(note["Hardware readiness"], number(note["Hardware readiness"]) * formula.w_hardware, 0)
+
+  # sum of the weights that were actually used for this row
+  weight_used: if(note["Compatibility with PA"], formula.w_bonding, 0) + if(note["Process simplicity"], formula.w_deposition, 0) + if(note["Implementation simplicity"], formula.w_availability, 0) + if(note["Conductivity"], formula.w_conductivity, 0) + if(note["Hardware readiness"], formula.w_hardware, 0)
+
+  # "Pass" if sintering is needed, otherwise the weighted average (1-5 scale)
+  total: if(note["Sintering required"] == "Yes", "Pass", if(formula.weight_used > 0, (formula.weighted_sum / formula.weight_used).round(2), ""))
+```
+
+**How it works:**
+- **Weights:** each `w_…` formula reads one weight from the criteria note. An empty weight, like your `W Hardware readiness` right now, becomes 0, which leaves that criterion out.
+- **Weight-to-score pairing:**
+  - W Bonding to PA → Compatibility with PA
+  - W Deposition physics → Process simplicity
+  - W Material availability → Implementation simplicity
+  - W Conductivity → Conductivity
+  - W Hardware readiness → Hardware readiness
+- **`number(...)`** turns your text scores ("3") into numbers.
+- **`weighted_sum / weight_used`** gives a weighted average on the same 1–5 scale, counting only criteria that have both a score and a weight.
+- **For a plain weighted sum** instead of an average, use `formula.weighted_sum.round(2)` in place of the division.
+- **"Pass" check:** `note["Sintering required"] == "Yes"` matches your current text values (Yes/No).
+
+**Things to check:**
+- **Checkbox property:** if you change `Sintering required` to a checkbox in Obsidian, use `note["Sintering required"] == true` instead.
+- **Sorting:** "Pass" is text and the other totals are numbers, so sorting puts the Pass rows together at one end. That's probably what you want, since they're excluded from ranking.
+- **Old formulas:** you can delete the old `w_pa`, `w_cost`, `w_process`, `w_maturity`, `w_implementation` lines once this works, since nothing uses them.
+[Timestamp: 2026/11/20 11:45:37]
+
+**user**: The multiply sign does not work
+[Timestamp: 2026/11/20 13:17:15]
+
+**ai**: Your formula is now:
+
+```
+total: formula.crit.properties["W Bonding to PA"] * base["Conductivity"]
+```
+
+The `*` operator itself works in Bases. It fails here because of what's on each side of it:
+
+**1. `base["Conductivity"]` doesn't exist.** Bases has no `base` object. A row's property is read with `note["Conductivity"]` (or just `Conductivity`). Since `base[...]` returns nothing, the multiplication has nothing to work with.
+
+**2. The score is text, not a number.** Your category notes store `Conductivity: "3"` with quotes, so it's the text "3". Text times a number doesn't calculate. Wrap it in `number(...)`:
+```
+number(note["Conductivity"])
+```
+Alternatively, change the property type to **Number** in Obsidian: click the property's icon in a category note, choose Property type → Number, and remove the quotes. Then the scores are real numbers everywhere.
+
+**3. You may be multiplying the wrong weight.** `W Bonding to PA` is the weight for *Compatibility with PA*, not for Conductivity. For conductivity, use `W Conductivity`.
+
+**Corrected single term:**
+```
+total: number(formula.crit.properties["W Conductivity"]) * number(note["Conductivity"])
+```
+
+**If it's still blank after that**, test the two halves separately to find which one is empty:
+1. `total: number(note["Conductivity"])`. This should show 3, 4, 5 and so on. If it does, the scores are fine.
+2. `total: formula.crit.properties["W Conductivity"]`. This should show 0.75. **If it's blank, your Obsidian version can't read another note's properties with `file(...)`.** In that case, either:
+   - use `this["W Conductivity"]`, which works when the base is embedded in the criteria note, because `this` is then the criteria note; or
+   - write the weight directly into the formula, e.g. `0.75 * number(note["Conductivity"])`.
+
+Once one term works, the full total is the same pattern repeated for each criterion with `+` between them, as in the formula I gave you earlier.
+[Timestamp: 2026/11/20 13:17:56]
+
+**user**: I want the property from the row to be taken, so like the note for which the total is being calculated
+[Timestamp: 2026/11/20 13:20:50]
+
+**ai**: That's `note[...]`. In a base formula, `note` always means the row being calculated, i.e. the category note whose total you're computing.
+
+```
+note["Conductivity"]
+```
+For Liquid metals this gives that note's Conductivity value (4). For Cured inks and pastes it gives that note's value (3), and so on, row by row.
+
+Ways to refer to things:
+| You write | It means |
+| --- | --- |
+| `note["Conductivity"]` | the **row's** own property (use this for scores) |
+| `Conductivity` | the same thing, shorter. Only works for names without spaces, so for "Compatibility with PA" you must use `note["Compatibility with PA"]` |
+| `this["…"]` | the note the base is embedded in (or the base file), **not** the row |
+| `formula.crit.properties["…"]` | the criteria note (your weights) |
+| `base["…"]` | doesn't exist in Bases |
+
+Your scores are stored as text ("4"), so wrap the row's value in `number(...)` before multiplying:
+
+```
+total: number(note["Conductivity"]) * number(formula.crit.properties["W Conductivity"])
+```
+
+That takes each row's own Conductivity score and multiplies it by the one shared weight from the criteria note.
+[Timestamp: 2026/11/20 13:20:58]
+
+**user**: It is as a number, but still doesn't work
+[Timestamp: 2026/11/20 13:21:50]
+
+**ai**: I looked at the files. Your current formula is:
+
+```
+total: formula.crit.properties["W Bonding to PA"] *number base["Bonding to PA"]
+```
+
+It has three separate problems:
+
+**1. `*number base[...]` isn't valid syntax.** `number` is a function, so it needs brackets around what it converts, as in `number(...)`. And `base[...]` doesn't exist in Bases. The row is always `note[...]`.
+
+**2. "Bonding to PA" is only a display name.** In the base you renamed the *column* "Compatibility with PA" to show as "Bonding to PA". That label only changes what the table header says. The property in the notes is still called **`Compatibility with PA`**, so formulas must use that name:
+```
+note["Compatibility with PA"]
+```
+`note["Bonding to PA"]` finds nothing, because no note has a property with that name.
+
+**3. The values are still stored as text.** You set the type to Number for `Conductivity` and `Hardware readiness` only, not `Compatibility with PA`. More importantly, the notes still contain the values *in quotes*, which is text, not a number:
+```
+Compatibility with PA: "3"
+Conductivity: "4"
+```
+Setting the type doesn't remove the quotes from existing values. So keep `number(...)` around the score. That works whether or not there are quotes.
+
+**Corrected formula:**
+```
+total: number(formula.crit.properties["W Bonding to PA"]) * number(note["Compatibility with PA"])
+```
+For Liquid metals that should give 0.5 × 3 = **1.5**.
+
+**If it's still empty,** test the two halves separately, one at a time:
+1. `total: number(note["Compatibility with PA"])` should show 3, 3, 3, 5, 5 down the rows.
+2. `total: formula.crit.properties["W Bonding to PA"]` should show 0.5 in every row.
+
+If step 1 works but step 2 is blank, `file(...)` can't read the criteria note in your Obsidian version. Then use `this["W Bonding to PA"]`, which only works when the base is viewed embedded in the criteria note, or write the weight directly: `0.5 * number(note["Compatibility with PA"])`.
+[Timestamp: 2026/11/20 13:22:02]
+
+**user**: Why when i update the base through the note, the values in their respective notes don't update under properties?
+[Timestamp: 2026/11/20 13:36:43]
+
+**ai**: The note's file shows what's going on. The base edits a **different property** from the one you're looking at in the note. You have two sets of names for the same criteria:
+
+| Column header in the base | Property it actually edits | What the note now contains |
+| --- | --- | --- |
+| Bonding to PA | `Compatibility with PA` | `Bonding to PA: 3` |
+| Deposition physics | `Process simplicity` | `Deposition physics:` (empty) and `Process simplicity: 3` |
+| Material availability | `Implementation simplicity` | `Material availability:` (empty) |
+
+In the base file, "Bonding to PA", "Deposition physics" and "Material availability" are only **display names**. Under the hood, those columns still point at `Compatibility with PA`, `Process simplicity` and `Implementation simplicity`. So when you type a value into the "Bonding to PA" column, the base writes it to `Compatibility with PA`.
+
+But in the note you've since created properties literally named `Bonding to PA`, `Deposition physics` and `Material availability`. Those are separate properties that the base table doesn't show. So:
+- **Editing in the base** changes the old-named property, not the one you're watching in the note.
+- **Editing in the note** changes the new-named property, which the base doesn't display. For example, `Material availability` is empty in the note, while the base column of the same name shows `Implementation simplicity`.
+
+`Conductivity` and `Hardware readiness` don't have this problem, because their names are the same everywhere.
+
+**How to fix it:** pick one name per criterion and use it everywhere. Since you've moved to the new names, I'd do this:
+1. **In the base file:** delete the `displayName` mappings under `properties:` for those three. In the view's `order:`, replace `Compatibility with PA`, `Process simplicity` and `Implementation simplicity` with `Bonding to PA`, `Deposition physics` and `Material availability`. Also change the filter `file.hasProperty("Compatibility with PA")` to `file.hasProperty("Bonding to PA")`, or that filter will hide notes.
+2. **In each category note:** move the values into the new names and delete the old properties. Right now some notes still have the old ones. This note has `Process simplicity: 3` while `Deposition physics` is empty.
+3. **In your total formula:** use the same new names, e.g. `note["Bonding to PA"]`, matched with `W Bonding to PA` from the criteria note. Then weight, score property and column all share one name.
+
+After that, editing in either place changes the same property, and both views stay in sync.
+
+You wanted to build this yourself, so I haven't changed anything. If you'd rather I do the renaming across the base and the 6 category notes, I can do it without losing any scores.
+[Timestamp: 2026/11/20 13:36:49]
+
+**user**: Can you fix it?
+[Timestamp: 2026/11/20 13:37:32]
+
+**ai**: The mismatch is fixed. Each criterion now has one name, the same as its weight in the criteria note, in the notes, the base columns and the weights:
+
+| Criterion | Score property | Weight |
+| --- | --- | --- |
+| Bonding to PA | `Bonding to PA` | `W Bonding to PA` |
+| Deposition physics | `Deposition physics` | `W Deposition physics` |
+| Material availability | `Material availability` | `W Material availability` |
+| Conductivity | `Conductivity` | `W Conductivity` |
+| Hardware readiness | `Hardware readiness` | `W Hardware readiness` |
+
+Editing a value in the base now changes the property you see in the note, and the other way round.
+
+**Category notes** (script, since it was the same change in 6 notes):
+- **Moved values:** the scores you'd entered through the base had gone into the old `Process simplicity` property. I moved them into `Deposition physics`:
+  - Cured inks and pastes 3
+  - Liquid metals 2
+  - Low-melt alloy filaments 2
+  - Low-melt alloy hybrids 4
+  - Metal-filled polymers 4
+
+  Then I removed `Process simplicity`.
+- **Sintered metals:** renamed its old empty properties to the new names and added an empty `Hardware readiness`.
+- **Material choosing criteria.md** has no properties, so I didn't touch it.
+
+**The base:**
+- **Columns:** the "Bonding to PA → Compatibility with PA" style display-name mappings are removed, and the columns point straight at the real property names.
+- **Removed formulas:** I deleted the old `w_…`, `weighted_sum` and `weight_used` formulas. They used the old names and nothing referred to them any more.
+- **Sorting:** I removed the sorts on properties that no longer exist (Implementation simplicity, Cost). The table now sorts by Total Score, highest first.
+- **Your `total` formula is unchanged,** as you wanted to build it yourself. It now gets values for Deposition physics too. It still has no terms for Material availability and Hardware readiness, and no "Pass" check for sintering.
+
+**`Material availability` is empty in every note.** When the base column showed "Material availability", it was writing to the old `Implementation simplicity` property, and those values are no longer in the notes. The last values I saw (19 November) were:
+- Cured inks and pastes 5
+- Liquid metals 5
+- Low-melt alloy filaments 1
+- Low-melt alloy hybrids 4
+- Metal-filled polymers 5
+
+They were entered under the old "Implementation simplicity" meaning, though, so check them against your current rubric before I put them back. Should I restore them, or will you fill them in fresh?
+[Timestamp: 2026/11/20 13:37:41]
+
+**user**: Why when renaming the property doesn't it update as well? Like why did it break in the beginning.  How is my weighting, or is there a better formula?
+[Timestamp: 2026/11/20 13:41:52]
+
+**ai**: 
+
+## Why renaming didn't carry over
+
+Obsidian has three different "renames", and only one changes your data everywhere:
+
+| What you did | What it actually changes |
+| --- | --- |
+| **Renamed a column header in the base** ("Compatibility with PA" → "Bonding to PA") | Only the label. The base stored `displayName: Bonding to PA`, but the column still read and wrote `Compatibility with PA`. This is what broke things at the start. |
+| **Edited the property name in one note's properties panel** | Only that note. It created a new property `Bonding to PA` next to the old one in that file. |
+| **Renamed it in the All properties pane** (right sidebar → All properties → right-click → Rename) | Renames the property in **every note** in the vault. This is the one that propagates. |
+
+Even the vault-wide rename only updates the frontmatter of notes. It doesn't touch anything inside a `.base` file, i.e. formulas, `order` lists, filters and sorts. Bases refer to properties by plain text names, and Obsidian doesn't rewrite them. So after renaming a property, the base still has to be updated by hand: the column, every formula that uses it, and here also the weight in the criteria note.
+
+The situation that broke yours: the columns had been relabelled, and some notes had new-named properties added by hand. The base then edited the old-named properties while you were looking at the new ones.
+
+## Your current formula has two bugs
+
+```
+… + W Deposition physics * note["Deposition physics"] * W Material availability * note["Material availability"] + …
+```
+1. **A missing `+`.** Deposition physics and Material availability are *multiplied* together instead of added. Put a `+` between them.
+2. **Empty values blank the whole total.** Material availability is empty in every note right now. In Bases, "empty × number" gives nothing, and "something + nothing" is nothing too. So one empty score makes the entire total disappear. Each term needs an `if(...)` guard, like this:
+   `if(note["Material availability"], note["Material availability"] * W, 0)`
+
+It also doesn't have the "Pass when sintering is required" check you wanted yet.
+
+## On the weighting
+Current weights: Bonding 0.5, Deposition 1, Material availability 1, Conductivity 0.75, Hardware 0.75 (sum 4.0).
+
+1. **Conductivity is weighted lower than deposition and availability.** For co-printed windings, conductivity is arguably *the* requirement. You're also planning to show the 10⁻⁵–10⁻³ Ω·cm gap in your paper. As it stands, a category that prints easily but barely conducts can beat one that conducts well. Consider making conductivity the highest weight, or a gate: e.g. "Pass" (excluded) if the conductivity score is below 2, the same way you treat sintering.
+2. **Deposition physics and Hardware readiness overlap.** Both largely measure "can we print this on our setup". Together they carry 1.75 of the 4.0 total weight, so printability is counted twice. Either merge them, or narrow Deposition physics to the material behaviour and Hardware readiness strictly to the machine.
+3. **Bonding to PA at 0.5 is the lowest weight.** If the windings have to be co-printed with the PA core, poor bonding can be a dealbreaker. Check that 0.5 reflects how much it matters to you.
+4. **Weighted sum vs weighted average.** Your rubric now says Total = Σ(weight × score). That's fine while every category is fully scored, but a category with a missing score automatically scores lower, as if it scored 0. A **weighted average**, Σ(w × score) / Σ(w of the criteria that have a score), avoids that. It also keeps the result on the 1–5 scale, so "4.2" is readable on its own.
+5. **Uneven score steps.** Some rubrics skip levels (Material availability has no 3, Hardware readiness only 5/3/1). That's fine, but the gaps make some criteria jump in bigger steps than others, which acts like a hidden weight. Either fill in the missing levels or accept it knowingly.
+
+## Improved formula, for you to paste or adapt
+This is a weighted average with a Pass gate for sintering, and empty scores are skipped:
+```yaml
+  w_b: number(formula.crit.properties["W Bonding to PA"])
+  w_d: number(formula.crit.properties["W Deposition physics"])
+  w_m: number(formula.crit.properties["W Material availability"])
+  w_c: number(formula.crit.properties["W Conductivity"])
+  w_h: number(formula.crit.properties["W Hardware readiness"])
+  wsum: if(note["Bonding to PA"], note["Bonding to PA"] * formula.w_b, 0) + if(note["Deposition physics"], note["Deposition physics"] * formula.w_d, 0) + if(note["Material availability"], note["Material availability"] * formula.w_m, 0) + if(note["Conductivity"], note["Conductivity"] * formula.w_c, 0) + if(note["Hardware readiness"], note["Hardware readiness"] * formula.w_h, 0)
+  wused: if(note["Bonding to PA"], formula.w_b, 0) + if(note["Deposition physics"], formula.w_d, 0) + if(note["Material availability"], formula.w_m, 0) + if(note["Conductivity"], formula.w_c, 0) + if(note["Hardware readiness"], formula.w_h, 0)
+  total: if(note["Sintering required"] == "Yes", "Pass", if(formula.wused > 0, (formula.wsum / formula.wused).round(2), ""))
+```
+- **Weighted sum instead of average:** replace the division with `formula.wsum.round(2)`.
+- **Conductivity gate:** add `note["Conductivity"] < 2 ||` inside the first `if` condition.
+[Timestamp: 2026/11/20 13:42:06]
+
+**user**: Okay, I want to create a sankey diagram, for all of the companies, that I searched for soft magnetic compounds, then it should go into how many I found had soft magnetic compounds, then how many companies I indentified soft magnetic compounds, and then in the end show that i gathered 30 compounds, and then we could also maybe split and show how many are fully filled out, like permeability and saturation, maybe I can reuse the base, so the sankey is not hard coded, so if i update, it updates. Ask me questions if it needs clarification
+[Timestamp: 2026/11/20 14:06:51]
+
+**ai**: Before I design it, I'll check what data the companies and material notes have, so my questions are concrete:I surveyed the companies and soft magnetic notes. Before building, a few definitions need deciding, because some stages could be counted in more than one way:Plotly 6 needs Kaleido 1, which in turn needs Chrome. I'll pin the older Plotly/Kaleido pair that bundles its own renderer instead:Kaleido 0.2.1 is known to hang on Windows during image export, so I'll stop it. The HTML is written before that step, so it should already exist:I'll make the PNG with headless Microsoft Edge instead. It opens the HTML and takes a screenshot, with no extra download and no Kaleido.The counts work (14 → 8 → 5 companies, 33 compounds → 19 / 11 / 3), but the Edge screenshot failed. Let me find out why:API Error: The response stopped arriving. The response above may be incomplete.
+[Timestamp: 2026/11/20 14:07:16]
+
+**user**: Alright, maybe don't save a picture of the html, but render with python and save it in that way? Also make sure there's no overlap.
+[Timestamp: 2026/11/23 09:15:13]
+
+**ai**: I'll draw the static PNG directly with matplotlib instead of taking a picture of the HTML. The script then checks every label's position and nudges any that would collide with another label or run off the image.I've rebuilt the Sankey, and the PNG is now drawn directly with Python (matplotlib) instead of being a picture of the HTML. I checked the rendered image: no label overlaps another label or a bar, and none runs off the edge.
+
+![[soft_magnetic_search_sankey.png]]
+
+**What it shows:**
+- **14 magnetic compound suppliers searched.** 8 offer soft magnetic compounds and 6 don't.
+- **Of those 8, 5 have compounds in your vault** (Barlog, MATE, Neosid, NTN, Toda). The other 3 offer them, but you haven't added material notes yet.
+- **33 compounds in total:** 19 have both permeability and saturation, 11 have one value only, and 3 have no values.
+
+The first part counts companies and the second part counts compounds, so each part has its own scale. A note at the bottom says so. You can rename the labels if they don't match how you'd describe each stage.
+
+**Labels now fit without clashing:**
+- Long labels are wrapped onto short lines.
+- The columns are spaced further apart.
+- The first column's label sits to the left of its bar.
+- The script checks every label against the other labels, the bars and the edges of the image. If one still clashes, it shrinks that label's text slightly. If that's not enough, it prints a warning. None were needed this time.
+
+**Files:**
+- `images/plots/soft_magnetic_search_sankey.png`: static, for slides or the paper.
+- `images/plots/soft_magnetic_search_sankey.html`: interactive. Hovering over a box lists the companies in it. For "Compounds identified" it gives the count per company: Barlog 14, Toda 8, MATE 5, Neosid 4, NTN 2.
+
+**Nothing is hard-coded.** The script reads your company notes (Group = Magnetic compound supplier, plus their Found list) and the notes `Soft magnetic materials.base` shows. To update after you change notes, run:
+```
+uv run scripts/plot_soft_magnetic_sankey.py
+```
+
+It also prints a warning if a soft magnetic material belongs to a company outside the "Magnetic compound supplier" group, because those materials wouldn't be counted. That's why I changed Barlog's Group earlier.
+[Timestamp: 2026/11/23 09:15:13]
+
+**user**: Could the no soft magnetic compunds, be in the same collumn with the compounds intentified and offered, not indentified, so it's clearer. Can you remove the bottom text and make the title centered
+[Timestamp: 2026/11/23 09:36:25]
+
+**ai**: The "No soft magnetic compounds" band now crosses behind the "Offer soft magnetic compounds" bar. I'll top-align that middle bar with the first column, so the band passes cleanly underneath it:The Sankey is updated, in both the PNG and the HTML:
+
+![[soft_magnetic_search_sankey.png]]
+
+- **One column for company outcomes.** "No soft magnetic compounds" now sits in the same column as "Compounds identified" and "Offered, not identified yet". All three possible results for a searched company line up together: identified 5, not yet 3, none 6.
+- **No crossing bands.** To make that work, the "Offer soft magnetic compounds" bar now lines up with the top of the first column. The "No soft magnetic compounds" flow then runs underneath it instead of through it. This is handled in the code, so it stays tidy if the numbers change.
+- **Footnote removed and title centred.** The footnote is gone, and the title is centred in both files.
+
+Refresh as before with `uv run scripts/plot_soft_magnetic_sankey.py`.
+[Timestamp: 2026/11/23 09:36:25]

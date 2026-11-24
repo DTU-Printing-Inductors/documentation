@@ -31,7 +31,7 @@ Plot category: Liquid metals
 Entry type: Literature
 Plots:
   - Zoom
-Commercial status: Research
+Commercial status: Commercial AM feedstock
 Plot label: EGaIn
 Source note: n/a
 Requires sintering: false

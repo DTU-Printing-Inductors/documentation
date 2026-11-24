@@ -1,0 +1,71 @@
+formulas:
+  crit: file("notes/hardware/materials/unfilled material categories/Unfilled materials printability evaluation criteria.md")
+  temperature_score: if(!note["Max processing temperature (°C)"].isEmpty(), if(number(note["Max processing temperature (°C)"]) <= 250, 5, if(number(note["Max processing temperature (°C)"]) <= 300, 4, if(number(note["Max processing temperature (°C)"]) <= 350, 3, if(number(note["Max processing temperature (°C)"]) <= 400, 2, if(number(note["Max processing temperature (°C)"]) <= 500, 1, 0))))))
+  pass_fail: if(!note["Max processing temperature (°C)"].isEmpty(), if(number(note["Max processing temperature (°C)"]) <= 500, "Pass", "Fail"))
+  shrinkage_score: if(!note["Mould shrinkage (%)"].isEmpty(), if(number(note["Mould shrinkage (%)"]) <= 0.7, 5, if(number(note["Mould shrinkage (%)"]) <= 1.2, 4, if(number(note["Mould shrinkage (%)"]) <= 1.8, 3, if(number(note["Mould shrinkage (%)"]) <= 2.5, 2, 1)))))
+  moisture_score: if(!note["Water absorption (%)"].isEmpty(), if(number(note["Water absorption (%)"]) <= 0.1, 5, if(number(note["Water absorption (%)"]) <= 0.5, 4, if(number(note["Water absorption (%)"]) <= 1.0, 3, if(number(note["Water absorption (%)"]) <= 1.5, 2, 1)))))
+  surface_energy_score: if(!note["Surface energy (mN/m)"].isEmpty(), if(number(note["Surface energy (mN/m)"]) >= 42, 5, if(number(note["Surface energy (mN/m)"]) >= 38, 4, if(number(note["Surface energy (mN/m)"]) >= 34, 3, if(number(note["Surface energy (mN/m)"]) >= 30, 2, 1)))))
+  crystallinity_score: if(!note["Crystallinity (%)"].isEmpty(), if(number(note["Crystallinity (%)"]) <= 10, 5, if(number(note["Crystallinity (%)"]) <= 25, 4, if(number(note["Crystallinity (%)"]) <= 40, 3, if(number(note["Crystallinity (%)"]) <= 55, 2, 1)))))
+  total: if(formula.temperature_score, formula.crit.properties["W Processing temperature"] * formula.temperature_score, 0) + if(formula.shrinkage_score, formula.crit.properties["W Shrinkage"] * formula.shrinkage_score, 0) + if(note["Fumes"], formula.crit.properties["W Fumes"] * note["Fumes"], 0) + if(formula.moisture_score, formula.crit.properties["W Moisture"] * formula.moisture_score, 0) + if(note["Printing evidence"], formula.crit.properties["W Printing evidence"] * note["Printing evidence"], 0) + if(formula.surface_energy_score, formula.crit.properties["W Surface energy"] * formula.surface_energy_score, 0) + if(formula.crystallinity_score, formula.crit.properties["W Crystallinity"] * formula.crystallinity_score, 0)
+  role: if(file.folder.contains("reference"), "Reference", "Candidate")
+properties:
+  formula.role:
+    displayName: Role
+  formula.total:
+    displayName: Printability Score
+  formula.temperature_score:
+    displayName: Processing temperature
+  formula.pass_fail:
+    displayName: Pass/fail (≤ 500 °C)
+  formula.shrinkage_score:
+    displayName: Shrinkage
+  formula.moisture_score:
+    displayName: Moisture
+  formula.surface_energy_score:
+    displayName: Surface energy
+  formula.crystallinity_score:
+    displayName: Crystallinity
+views:
+  - type: table
+    name: Scores
+    filters:
+      and:
+        - file.inFolder("notes/hardware/materials/unfilled material categories/notes")
+    order:
+      - formula.total
+      - file.name
+      - formula.role
+      - formula.pass_fail
+      - formula.temperature_score
+      - formula.shrinkage_score
+      - formula.crystallinity_score
+      - Fumes
+      - formula.moisture_score
+      - Printing evidence
+      - formula.surface_energy_score
+    sort:
+      - property: formula.total
+        direction: DESC
+  - type: table
+    name: Values
+    filters:
+      and:
+        - file.inFolder("notes/hardware/materials/unfilled material categories/notes")
+    order:
+      - file.name
+      - formula.role
+      - Max processing temperature (°C)
+      - formula.temperature_score
+      - Mould shrinkage (%)
+      - formula.shrinkage_score
+      - Crystallinity (%)
+      - formula.crystallinity_score
+      - Water absorption (%)
+      - formula.moisture_score
+      - Fumes
+      - Printing evidence
+      - Surface energy (mN/m)
+      - formula.surface_energy_score
+    sort:
+      - property: file.name
+        direction: ASC

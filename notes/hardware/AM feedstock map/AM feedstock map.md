@@ -3,9 +3,9 @@
 Two figures of volume resistivity (Ω·m) for the review, generated from the entries in [[AM feedstock map.base]]:
 
 1. **Overview**: commercial AM feedstocks from insulators to metals, kept general. One thick bar per category over the ESD / conductive / EMI / metal bands, plus a box marking the state-of-the-art window. No format or product detail: a row that has no `Area` entry gets one bar spanning its products.
-2. **State of the art by availability** (`am_feedstock_state_of_the_art`): the near-metal window, rows from `Commercial status` (Commercially available, Research, Patents); colour repeats the row, shape = feedstock format (filament ● / pellet ■ / ink ▲ / molded ◆), hollow = requires sintering, bars = ranges.
-3. **State of the art by category** (`am_feedstock_categories`): the same window (1e-8 to 1e-3 Ω·m) drawn as a ladder. This is where the detail goes.
-   - **rows** = `Plot category`, i.e. how the conducting path forms. The mechanism order is also the conductivity order:
+2. **State of the art by availability** (`03b_feedstock_state_of_the_art`): the near-metal window, rows from `Commercial status` (Commercially available, Research, Patents); colour repeats the row, shape = feedstock format (filament ● / pellet ■ / ink ▲ / molded ◆), hollow = requires sintering, bars = ranges.
+3. **State of the art by category** (`03c_feedstock_categories`): the same window (1e-8 to 1e-3 Ω·m) drawn as a ladder. This is where the detail goes.
+   - **rows** = the group notes in `State of the art/Categories/`. Each group's row holds every material linked in its `## Material selection` table (links to a material note are matched to the plot entry whose `Source note` points at it). Rows are sorted by their members' median conductivity, lowest at the top. A new group note becomes a new row; the script warns about links that match no entry and about state-of-the-art entries that are in no group. The groups (how the conducting path forms):
      1. Metal-filled polymers: thermoplastic with solid metal filler; the particles only touch, so contact resistance caps conductivity
      2. Cured inks and pastes: metal flakes in a binder that is only cured or dried (≤150 °C), no sintering. Same mechanism as row 1, printed as an ink. An ink that needs sintering goes in row 6
      3. Low-melt alloy hybrids: a low-melt alloy melts during compounding and welds the Cu/Ni filler into a metal network (review: Amoabeng & Velankar 2018, [10.1002/pen.24774](https://doi.org/10.1002/pen.24774))
@@ -16,23 +16,24 @@ Two figures of volume resistivity (Ω·m) for the review, generated from the ent
    - **grey** = `Context only`: shown for comparison only (no entry uses it at the moment)
    - **whisker** = the source gives a range (`"lo-hi"`); dashed when not printed yet
    - **faint band** = the row's span over its candidates (grey entries left out)
-   - **colour** repeats the row (reference palette, slots 1-6). Bulk metals (`Reference`) are dashed vertical lines, copper darkest
+   - **ring + bold label** = the group's `Selected material`
+   - **colour** repeats the row; groups take the reference palette's colours in alphabetical order, so a group keeps its colour when the row order changes. Bulk metals (`Reference`) are dashed vertical lines, copper darkest
    - **top axis** = conductivity relative to copper (% IACS)
    - **labels**: entries in the same row from the same manufacturer share one label (e.g. "Electrifi (3 grades)", "Siemens PA6/PPS"); a label pushed two slots out gets a leader line. Names, values and printed status for each entry are in the HTML hover
 
 **Gap claim (to re-check: Kupros Cu29 at ~1.2e-7 Ω·m and the Heraeus silver ink at 7e-7 Ω·m are commercial and sit inside this range; the gap strip was removed from the plot):** no commercial feedstock that works as printed, without sintering, sits between about 1e-7 and 1e-5 Ω·m. Only injection-molded research and molding compounds reach that range (Siemens/JST alloy hybrids, TinCo 50, silver-flake filaments). Sintered copper bound-metal/MIM gets below it, but only after ~1000 °C sintering, which a co-printed PA12-FeSiAl core can't survive.
 
-![[am_feedstock_overview.png]]
+![[03a_feedstock_overview.png]]
 
-![[am_feedstock_state_of_the_art.png]]
+![[03b_feedstock_state_of_the_art.png]]
 
-![[am_feedstock_categories.png]]
+![[03c_feedstock_categories.png]]
 
 Run from the vault root:
 ```bash
-uv run scripts/plot_am_feedstock_map.py
+uv run figures/03_am_feedstock_map/make.py
 ```
-Output: `images/plots/am_feedstock_overview.png/.html`, `images/plots/am_feedstock_state_of_the_art.png/.html` and `images/plots/am_feedstock_categories.png/.html`.
+Output in `figures/03_am_feedstock_map/`: `03a_feedstock_overview`, `03b_feedstock_state_of_the_art` and `03c_feedstock_categories` (each .png/.html).
 
 ## Rows (`Plot category`)
 Order is set in the script (`ROW_ORDER`, `ZOOM_ROW_ORDER`). New categories are appended at the bottom.
@@ -48,7 +49,7 @@ Overview:
 8. Bound metal / MIM (sintered): also takes the *Sintered metals* entries, but only its area entry is drawn
 9. Bulk metals (reference)
 
-State of the art: the six categories listed under figure 3. A state-of-the-art entry with any other category gets its own row and a warning.
+State of the art (category plot): rows come from the group notes, not from `Plot category`. `Plot category` still decides the overview row (via `OVERVIEW_ROW_OF`).
 
 Bands use `Plot category: Bands`.
 

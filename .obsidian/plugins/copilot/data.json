@@ -52,7 +52,7 @@
   "inlineEditCommands": [],
   "projectList": [],
   "lastDismissedVersion": null,
-  "lastShownStartupVersion": "4.0.20",
+  "lastShownStartupVersion": "4.1.0",
   "passMarkdownImages": true,
   "enableAutonomousAgent": true,
   "enableCustomPromptTemplating": true,
@@ -239,7 +239,7 @@
           "output": 12,
           "cacheRead": 0.2
         },
-        "description": "Older balanced model for straightforward work."
+        "description": "Legacy balanced model for agentic coding."
       },
       "configuredModelId": "f6ec0120-ecf5-4e61-8aee-c8bb37986b6c",
       "configuredAt": 1793789482858
@@ -272,7 +272,7 @@
           "output": 1.2,
           "cacheRead": 0.02
         },
-        "description": "Older fast and efficient model."
+        "description": "Legacy fast model for simpler tasks."
       },
       "configuredModelId": "794b16a4-075b-4708-96ce-0ddb7fa6ad6f",
       "configuredAt": 1793789482858

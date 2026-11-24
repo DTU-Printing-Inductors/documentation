@@ -15,7 +15,3 @@ Talk to the DTU people, go to their offices, try to get the material.\
 TE Conductivity
 
 Fraunhofer IFAM
-
-Stacked Circuits.
-
-IKV AArchen

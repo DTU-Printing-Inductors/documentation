@@ -3,7 +3,7 @@ Grade: PFS4
 Manufacturer: "[[Neosid]]"
 Supplier: NeXus Nordic
 Type: Soft Magnetic
-Matrix: n/a
+Matrix: PA12
 Filler: n/a
 Filler loading: n/a
 Thermal conductivity integral (W/m·K): n/a
@@ -13,11 +13,11 @@ Thermal conductivity through-plane (W/m·K): n/a
 Thermal conductivity directional standard: n/a
 Size: n/a
 Permeability: 30-45
-MOQ: n/a
-Price: n/a
+MOQ: 1 kg
+Price: 150 eur/kg
 Status: Dismissed, low permeability
 Datasheet: "[[Neosid_PFS4.pdf]]"
-Lead time: n/a
+Lead time: in stock
 Processing instructions: n/a
 Functionality: Soft magnetic
 Permeability geometry: " d28/22 t4.8mm and d28/22mm t1.1mm"

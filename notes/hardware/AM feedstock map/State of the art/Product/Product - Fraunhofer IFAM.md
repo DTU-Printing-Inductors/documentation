@@ -40,7 +40,6 @@ Value basis: Manufacturer-quoted maximum
 References:
   - https://www.ifam.fraunhofer.de/en/technologies/electrically-conductive-composites-.html
   - https://www.ifam.fraunhofer.de/en/technologies/filament-production-for-3D-printing.html
-  - https://www.ifam.fraunhofer.de/content/dam/ifam/de/documents/Formgebung_Funktionswerkstoffe/Funktionsstrukturen/elektrisch-und-thermisch-leitfaehige-polymerkomposite.pdf
 ---
 Up to 1e6 S/m (1e-6 Ω·m) is the maximum Fraunhofer IFAM states for its compounds, not a value tied to one printed part. Counted as printed because IFAM makes these compounds into FFF filament.
 

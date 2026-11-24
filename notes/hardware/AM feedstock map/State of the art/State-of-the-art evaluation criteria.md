@@ -1,50 +1,50 @@
 ---
-W Compatibility with PA: 1
-W Cost: 1
-W Process simplicity: 1
-W Adaption maturity: 1
-W Availability: 1
-W Implementation simplicity: 1
-W Conductivity: 1
+W Bonding to PA: 0.5
+W Deposition physics: 1
+W Material availability: 1
+W Conductivity: 0.75
+W Hardware readiness: 0.75
 ---
 ## Matrix
 ![[State-of-the-art category evaluation matrix.base]]
 
 # State-of-the-art evaluation criteria
 
-The weights are the `W …` properties above. [[State-of-the-art category evaluation matrix.base]] reads them from this note, so change a weight here and every total updates.
+The weights are the properties above, named exactly like the score properties on the category notes. [[State-of-the-art category evaluation matrix.base]] reads them from this note, so change a weight here and every total updates. A criterion with no weight here (or weight 0) is left out of the total.
 
-**Scoring:** each category note in `Categories/` gets a score from **1 to 5** per criterion, using a property with the criterion's exact name (e.g. `Cost: 3`). **5 is always best**, so for cost, 5 means cheapest.
+**Total** = Σ(weight × score), counting only criteria that have a score. 
 
-**Total** = Σ(weight × score) / Σ(weight), counting only criteria that have a score. It's a weighted average on the same 1–5 scale.
-## Compatibility with PA
-Can it be co-processed with the polyamide (PA12) soft-magnetic core material?
-- **5:** Directly bonds to PA.
-- **3:** Intermediate material is needed.
-- **1:** Incompatible bonding, and there's no intermediate material.
-
-## Process simplicity
-How many steps after printing before the part is usable?
-- **5:** usable as printed
-- **3:** Needs curing
-- **1:** needs sintering
-
-## Adaption maturity (availability)
-How established is the approach?
-- **5:** Commercial products
-- **3:** Commercial as the company will develop the material, large MOQ or long lead time
-- **1:** Research level or a patent, needs to be made in-house
-
-## Implementation simplicity
-Effort to run it on our setup (Mahor V5 pellet extruder).
-- **5:** runs on the in-house available FDM
-- **3:** runs on the in-house available FGF
-- **1:** needs a different extruder
-## Conductivity
+# Scoring
+### Conductivity
 Ranked by in order of their relative positions on the conductivity scale.
-- **6:** The best
-- **5:** 
+- **5:** The best
 - **4:** 
 - **3:** 
 - **2:** 
 - **1:** The worst
+### Bonding to PA
+Can the category, by how it bonds, attach to PA?
+- **5:** The polymer matrix can itself be PA, so it fuses.
+- **3:** Needs mechanical interlock or an adhesive layer.
+- **1:** Doesn’t wet or bond, needs encapsulation.
+
+### Deposition physics
+Describes the deposition physics, the lower the score the harder the processing.
+- **5:** Thermoplastic melt
+- **4:** Thermoplastic with a metal phase that melts (hybrid)
+- **3:** Paste or ink with a low-temperature cure
+- **2:** Molten metal alone
+- **1:** Liquid at room temperature, needs channels or encapsulation
+
+### Material availability
+Are there materials in the category that have the following attributes:
+- **5:** Commercial product you can buy now
+- **4:** Available on request (samples, custom compound from a compounder, small supplier)
+- **2:** Published recipe detailed enough to reproduce (filler, loading, matrix, process)
+- **1:** Patent or a single report with no usable recipe
+
+### Hardware readiness
+What is the readiness of the hardware needed to print the category.
+- **5:** Runs on the in-house FDM or the Mahor FGF as they are.
+- **3:** Custom hardware would need to be implemented.
+- **1:** Hardware does not exist and would need to be developed.

@@ -7,9 +7,11 @@ views:
   - type: table
     name: All entries
     filters:
-      or:
-        - file.inFolder("notes/hardware/AM feedstock map/Overview")
-        - file.inFolder("notes/hardware/AM feedstock map/State of the art")
+      and:
+        - or:
+            - file.inFolder("notes/hardware/AM feedstock map/Overview")
+            - file.inFolder("notes/hardware/AM feedstock map/State of the art")
+        - '!file.inFolder("notes/hardware/AM feedstock map/State of the art/Categories")'
     order:
       - file.name
       - Plot category
@@ -42,6 +44,7 @@ views:
         - or:
             - file.inFolder("notes/hardware/AM feedstock map/Overview")
             - file.inFolder("notes/hardware/AM feedstock map/State of the art")
+        - '!file.inFolder("notes/hardware/AM feedstock map/State of the art/Categories")'
         - Status == "To validate"
     order:
       - file.name

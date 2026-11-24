@@ -42,7 +42,7 @@ References:
   - https://patents.google.com/patent/US20070158617A1/en
   - https://publications.rwth-aachen.de/record/189110/
 ---
-PA6:MCP 200:Cu fibre = 10:35:55 wt%, 5.4e-5 Ω·cm. TinCo 50 descends from this family.
+PA6:MCP 200:Cu fibre = 10:35:55 wt%, 5.4e-5 Ω·cm. TinCo 50 descends from this family. Proof: https://www.degruyterbrill.com/document/doi/10.1515/POLYENG.2011.092/html
 
 ## Sources
 - [US20070158617A1](https://patents.google.com/patent/US20070158617A1/en) (Siemens AG; Greiner, Kapitza, Ochsenkühn)

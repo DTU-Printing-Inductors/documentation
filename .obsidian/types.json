@@ -8,6 +8,19 @@
     "Surface resistivity (Ω/sq)": "text",
     "Functionality": "multitext",
     "Website": "multitext",
-    "Source note": "multitext"
+    "Source note": "multitext",
+    "Selected material": "multitext",
+    "Conductivity": "number",
+    "W Hardware readiness": "number",
+    "Compatibility with PA": "number",
+    "Process simplicity": "number",
+    "Implementation simplicity": "number",
+    "Hardware readiness": "number",
+    "Bonding to PA": "number",
+    "Deposition physics": "number",
+    "Material availability": "number",
+    "Fumes": "number",
+    "Surface energy": "number",
+    "Printing evidence": "number"
   }
 }

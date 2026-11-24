@@ -13,12 +13,12 @@ Thermal conductivity through-plane (W/m·K): n/a
 Thermal conductivity directional standard: n/a
 Size: n/a
 Permeability: "12"
-MOQ: n/a
-Price: n/a
+MOQ: 1 kg
+Price: 150 eur/kg
 Status: Dismissed, low permeability
 Datasheet: "[[Neosid_PFS3.pdf]]"
 Processing instructions: "[[Neosid_PFS3_processing_instructions.pdf]]"
-Lead time: n/a
+Lead time: in stock
 Functionality: Soft magnetic
 Permeability geometry: " d28/22 t4.8mm and d28/22mm t1.1mm"
 Magnetic saturation (T): "1.25"
