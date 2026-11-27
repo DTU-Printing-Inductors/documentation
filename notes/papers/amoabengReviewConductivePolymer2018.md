@@ -18,4 +18,4 @@ This is a good paper to read and a starting point for figurering out which mater
 ## Connections
 
 ## Scanning
-This paper was prompted to Claude, to investigate whether any of these papers from the review used a commercially available low-melt alloy hybrid material. It only found [[A. Schulman SCHULATEC TinCo 50 PA6]], [[Lit - Siemens PA6 + Sn-Zn alloy + Cu fibre]], [[Product - TE IM].
+This paper was prompted to Claude, to investigate whether any of these papers from the review used a commercially available low-melt alloy hybrid material. It only found [[SCHULATEC TinCo 50]], [[Siemens PA6 + Sn-Zn alloy + Cu fibre]], [[TE IM].

@@ -19,7 +19,7 @@ Contacts:
 | ---------- | ------------------------------------------------------------------------------------------------------------- |
 | 09/11/2026 | Skimmed through their whole website. They sell all-metal filament, that can be printed at around 240 celsius. |
 ## Products
-- [[Product - Kupros Cu29]]
+- [[Kupros Cu29]]
 
 ## Communication
 

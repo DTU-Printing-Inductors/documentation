@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-11-26T14:21:22.340615</dc:date>
+    <dc:date>2026-11-27T16:07:35.377721</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -40,7 +40,7 @@ Q 28.8 340.56 28.8 327.6
 L 28.8 88.56 
 Q 28.8 75.6 41.76 75.6 
 z
-" clip-path="url(#p8087532479)" style="fill: #f1f0ec"/>
+" clip-path="url(#p00269e6a61)" style="fill: #f1f0ec"/>
    </g>
    <g id="patch_3">
     <path d="M 354.96 75.6 
@@ -53,7 +53,7 @@ Q 342 340.56 342 327.6
 L 342 88.56 
 Q 342 75.6 354.96 75.6 
 z
-" clip-path="url(#p8087532479)" style="fill: #f1f0ec"/>
+" clip-path="url(#p00269e6a61)" style="fill: #f1f0ec"/>
    </g>
    <g id="patch_4">
     <path d="M 668.16 75.6 
@@ -66,7 +66,7 @@ Q 655.2 340.56 655.2 327.6
 L 655.2 88.56 
 Q 655.2 75.6 668.16 75.6 
 z
-" clip-path="url(#p8087532479)" style="fill: #f1f0ec"/>
+" clip-path="url(#p00269e6a61)" style="fill: #f1f0ec"/>
    </g>
    <g id="patch_5">
     <path d="M 41.76 75.6 
@@ -79,7 +79,7 @@ Q 28.8 151.2 28.8 138.24
 L 28.8 88.56 
 Q 28.8 75.6 41.76 75.6 
 z
-" clip-path="url(#p8087532479)" style="fill: #0b0b0b"/>
+" clip-path="url(#p00269e6a61)" style="fill: #0b0b0b"/>
    </g>
    <g id="patch_6">
     <path d="M 28.8 129.6 
@@ -87,7 +87,7 @@ L 316.8 129.6
 L 316.8 151.2 
 L 28.8 151.2 
 z
-" clip-path="url(#p8087532479)" style="fill: #0b0b0b"/>
+" clip-path="url(#p00269e6a61)" style="fill: #0b0b0b"/>
    </g>
    <g id="patch_7">
     <path d="M 354.96 75.6 
@@ -100,7 +100,7 @@ Q 342 151.2 342 138.24
 L 342 88.56 
 Q 342 75.6 354.96 75.6 
 z
-" clip-path="url(#p8087532479)" style="fill: #0b0b0b"/>
+" clip-path="url(#p00269e6a61)" style="fill: #0b0b0b"/>
    </g>
    <g id="patch_8">
     <path d="M 342 129.6 
@@ -108,7 +108,7 @@ L 630 129.6
 L 630 151.2 
 L 342 151.2 
 z
-" clip-path="url(#p8087532479)" style="fill: #0b0b0b"/>
+" clip-path="url(#p00269e6a61)" style="fill: #0b0b0b"/>
    </g>
    <g id="patch_9">
     <path d="M 668.16 75.6 
@@ -121,7 +121,7 @@ Q 655.2 151.2 655.2 138.24
 L 655.2 88.56 
 Q 655.2 75.6 668.16 75.6 
 z
-" clip-path="url(#p8087532479)" style="fill: #0b0b0b"/>
+" clip-path="url(#p00269e6a61)" style="fill: #0b0b0b"/>
    </g>
    <g id="patch_10">
     <path d="M 655.2 129.6 
@@ -129,7 +129,7 @@ L 943.2 129.6
 L 943.2 151.2 
 L 655.2 151.2 
 z
-" clip-path="url(#p8087532479)" style="fill: #0b0b0b"/>
+" clip-path="url(#p00269e6a61)" style="fill: #0b0b0b"/>
    </g>
    <g id="text_1">
     <!-- PA12 -->
@@ -551,7 +551,7 @@ C 47.142092 185.237365 46.08 182.673247 46.08 180
 C 46.08 177.326753 47.142092 174.762635 49.032364 172.872364 
 C 50.922635 170.982092 53.486753 169.92 56.16 169.92 
 z
-" clip-path="url(#p8087532479)" style="fill: #1e8e3e"/>
+" clip-path="url(#p00269e6a61)" style="fill: #1e8e3e"/>
    </g>
    <g id="text_3">
     <!-- Highest permeability -->
@@ -706,7 +706,7 @@ C 47.142092 218.357365 46.08 215.793247 46.08 213.12
 C 46.08 210.446753 47.142092 207.882635 49.032364 205.992364 
 C 50.922635 204.102092 53.486753 203.04 56.16 203.04 
 z
-" clip-path="url(#p8087532479)" style="fill: #1e8e3e"/>
+" clip-path="url(#p00269e6a61)" style="fill: #1e8e3e"/>
    </g>
    <g id="text_4">
     <!-- Most soft magnetic compounds -->
@@ -802,7 +802,7 @@ C 47.142092 260.117365 46.08 257.553247 46.08 254.88
 C 46.08 252.206753 47.142092 249.642635 49.032364 247.752364 
 C 50.922635 245.862092 53.486753 244.8 56.16 244.8 
 z
-" clip-path="url(#p8087532479)" style="fill: #d03b3b"/>
+" clip-path="url(#p00269e6a61)" style="fill: #d03b3b"/>
    </g>
    <g id="text_5">
     <!-- Few other functional compounds -->
@@ -958,7 +958,7 @@ C 360.342092 185.237365 359.28 182.673247 359.28 180
 C 359.28 177.326753 360.342092 174.762635 362.232364 172.872364 
 C 364.122635 170.982092 366.686753 169.92 369.36 169.92 
 z
-" clip-path="url(#p8087532479)" style="fill: #1e8e3e"/>
+" clip-path="url(#p00269e6a61)" style="fill: #1e8e3e"/>
    </g>
    <g id="text_8">
     <!-- Most other functional compounds -->
@@ -1007,7 +1007,7 @@ C 360.342092 218.357365 359.28 215.793247 359.28 213.12
 C 359.28 210.446753 360.342092 207.882635 362.232364 205.992364 
 C 364.122635 204.102092 366.686753 203.04 369.36 203.04 
 z
-" clip-path="url(#p8087532479)" style="fill: #1e8e3e"/>
+" clip-path="url(#p00269e6a61)" style="fill: #1e8e3e"/>
    </g>
    <g id="text_9">
     <!-- High heat resistance -->
@@ -1045,7 +1045,7 @@ C 360.342092 260.117365 359.28 257.553247 359.28 254.88
 C 359.28 252.206753 360.342092 249.642635 362.232364 247.752364 
 C 364.122635 245.862092 366.686753 244.8 369.36 244.8 
 z
-" clip-path="url(#p8087532479)" style="fill: #d03b3b"/>
+" clip-path="url(#p00269e6a61)" style="fill: #d03b3b"/>
    </g>
    <g id="text_10">
     <!-- Absorbs the most moisture -->
@@ -1106,7 +1106,7 @@ C 360.342092 293.237365 359.28 290.673247 359.28 288
 C 359.28 285.326753 360.342092 282.762635 362.232364 280.872364 
 C 364.122635 278.982092 366.686753 277.92 369.36 277.92 
 z
-" clip-path="url(#p8087532479)" style="fill: #d03b3b"/>
+" clip-path="url(#p00269e6a61)" style="fill: #d03b3b"/>
    </g>
    <g id="text_11">
     <!-- Lower permeability than PA12 -->
@@ -1287,7 +1287,7 @@ C 673.542092 185.237365 672.48 182.673247 672.48 180
 C 672.48 177.326753 673.542092 174.762635 675.432364 172.872364 
 C 677.322635 170.982092 679.886753 169.92 682.56 169.92 
 z
-" clip-path="url(#p8087532479)" style="fill: #1e8e3e"/>
+" clip-path="url(#p00269e6a61)" style="fill: #1e8e3e"/>
    </g>
    <g id="text_14">
     <!-- Least affected by moisture and heat -->
@@ -1376,7 +1376,7 @@ C 673.542092 218.357365 672.48 215.793247 672.48 213.12
 C 672.48 210.446753 673.542092 207.882635 675.432364 205.992364 
 C 677.322635 204.102092 679.886753 203.04 682.56 203.04 
 z
-" clip-path="url(#p8087532479)" style="fill: #1e8e3e"/>
+" clip-path="url(#p00269e6a61)" style="fill: #1e8e3e"/>
    </g>
    <g id="text_15">
     <!-- Expected to stay stable longest -->
@@ -1457,7 +1457,7 @@ C 673.542092 260.117365 672.48 257.553247 672.48 254.88
 C 672.48 252.206753 673.542092 249.642635 675.432364 247.752364 
 C 677.322635 245.862092 679.886753 244.8 682.56 244.8 
 z
-" clip-path="url(#p8087532479)" style="fill: #d03b3b"/>
+" clip-path="url(#p00269e6a61)" style="fill: #d03b3b"/>
    </g>
    <g id="text_16">
     <!-- Hardest to print -->
@@ -1491,7 +1491,7 @@ C 673.542092 293.237365 672.48 290.673247 672.48 288
 C 672.48 285.326753 673.542092 282.762635 675.432364 280.872364 
 C 677.322635 278.982092 679.886753 277.92 682.56 277.92 
 z
-" clip-path="url(#p8087532479)" style="fill: #d03b3b"/>
+" clip-path="url(#p00269e6a61)" style="fill: #d03b3b"/>
    </g>
    <g id="text_17">
     <!-- Needs a heated chamber -->
@@ -1907,7 +1907,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="p8087532479">
+  <clipPath id="p00269e6a61">
    <rect x="7.2" y="7.2" width="957.6" height="383.76"/>
   </clipPath>
  </defs>

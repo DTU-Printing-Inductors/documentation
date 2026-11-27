@@ -4,6 +4,28 @@
     "type": "split",
     "children": [
       {
+        "id": "be8c8e0408e030dc",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "a3ab33c48d09320a",
+            "type": "leaf",
+            "state": {
+              "type": "pdf",
+              "state": {
+                "file": "pdfs/s40843-022-2220-5-1.pdf",
+                "page": 2,
+                "left": -17,
+                "top": 740,
+                "zoom": 0.8743843192065531
+              },
+              "icon": "lucide-file-text",
+              "title": "s40843-022-2220-5-1"
+            }
+          }
+        ]
+      },
+      {
         "id": "420fdadced5cd047",
         "type": "tabs",
         "children": [
@@ -11,13 +33,14 @@
             "id": "c2d4ffbc23e6eb0c",
             "type": "leaf",
             "state": {
-              "type": "bases",
+              "type": "markdown",
               "state": {
-                "file": "notes/hardware/AM feedstock map/State of the art/State-of-the-art category evaluation matrix.base",
-                "viewName": "View"
+                "file": "notes/papers/pengPlasticsHoldingMetallic2023.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "lucide-table",
-              "title": "State-of-the-art category evaluation matrix"
+              "icon": "lucide-file",
+              "title": "pengPlasticsHoldingMetallic2023"
             }
           }
         ]
@@ -236,53 +259,54 @@
       "citation-extended:Show references for current note": false
     }
   },
-  "active": "c2d4ffbc23e6eb0c",
+  "active": "a3ab33c48d09320a",
   "lastOpenFiles": [
-    "notes/hardware/AM feedstock map/State of the art/State-of-the-art evaluation criteria.md",
-    "notes/hardware/AM feedstock map/State of the art/State-of-the-art category evaluation matrix.base",
-    "notes/hardware/AM feedstock map/State of the art/Product/Product - TE IM.md",
-    "notes/hardware/AM feedstock map/AM feedstock map.base",
-    "notes/hardware/Conductive feedstock map/State of the art/Untitled.base",
-    "notes/hardware/AM feedstock map/AM feedstock map.md",
-    "notes/hardware/AM feedstock map/State of the art/Link/Link - SCHULATEC TinCo 50.md",
-    "notes/hardware/materials/info/AI/A. Schulman SCHULATEC TinCo 50 PA6.md",
-    "notes/hardware/materials/info/raw/ASchulman_SCHULATEC_TinCo_50_PA6.md",
-    "notes/hardware/AM feedstock map/State of the art/Lit/Lit - Togo Seisakusho and MATE Zn powder + low-melt.md",
-    "notes/hardware/AM feedstock map/State of the art/Lit/Lit - JST ABS + Sn-Cu-Ni solder + Cu powder.md",
-    "figures/03_am_feedstock_map/03f_hybrids_build/03f_09_te-am.png",
-    "figures/03_am_feedstock_map/03f_hybrids_build/03f_09_te-am.tmp.png",
-    "figures/03_am_feedstock_map/03f_hybrids_build/03f_08_te-im.png",
-    "figures/03_am_feedstock_map/03f_hybrids_build/03f_08_te-im.tmp.png",
-    "figures/03_am_feedstock_map/03f_hybrids_build/03f_07_fraunhofer.png",
-    "figures/03_am_feedstock_map/03f_hybrids_build/03f_07_fraunhofer.tmp.png",
-    "figures/03_am_feedstock_map/03f_hybrids_build/03f_06_mate-zn-powder-low-melt.png",
-    "figures/03_am_feedstock_map/03f_hybrids_build/03f_06_mate-zn-powder-low-melt.tmp.png",
-    "figures/03_am_feedstock_map/03f_hybrids_build/03f_05_zn-powder-low-melt.png",
-    "figures/03_am_feedstock_map/03f_hybrids_build/03f_05_zn-powder-low-melt.tmp.png",
-    "figures/03_am_feedstock_map/03d_feedstock_selected.tmp.html",
-    "figures/03_am_feedstock_map/03c_feedstock_categories.tmp.html",
-    "figures/03_am_feedstock_map/03b_feedstock_state_of_the_art.tmp.html",
-    "figures/03_am_feedstock_map/03a_feedstock_overview.tmp.html",
-    "figures/03_am_feedstock_map/make.py.tmp.16156.0f034bda6d8d",
-    "notes/companies/closed/Sinto.md",
-    "notes/hardware/AM feedstock map/State of the art/Lit/Lit - Siemens PA6 + Sn-Zn alloy + Cu fibre.md",
-    "pdfs/Polymer Engineering Sci - 2017 - Amoabeng - A review of conductive polymer composites filled with low melting point metal-1.pdf",
-    "figures/03_am_feedstock_map/03f_hybrids_build",
-    "notes/papers/amoabengReviewConductivePolymer2018.md",
-    "notes/research directions/Powder-based low-melt alloy composite printing.md",
+    "presentations/6/~$Research recap.tmp",
+    "figures/06_hybrids_timeline/06_hybrids_timeline.tmp.png",
+    "figures/05_printability_tree/05g_suitability_tree_weights.tmp.svg",
+    "figures/05_printability_tree/05g_suitability_tree_weights.tmp.png",
+    "figures/05_printability_tree/05f_suitability_tree.tmp.svg",
+    "figures/05_printability_tree/05f_suitability_tree.tmp.png",
+    "figures/05_printability_tree/05e_printability_tree_weights.tmp.svg",
+    "figures/05_printability_tree/05e_printability_tree_weights.tmp.png",
+    "figures/05_printability_tree/05d_printability_tree_adoption.tmp.svg",
+    "figures/05_printability_tree/05d_printability_tree_adoption.tmp.png",
+    "figures/05_printability_tree/05c_printability_tree_equipment.tmp.svg",
+    "figures/04_polymer_scores/04c_top3_comparison.tmp.html",
+    "figures/04_polymer_scores/04b_scores_printability_vs_references.tmp.html",
+    "figures/04_polymer_scores/04a_scores_full_assessment.tmp.html",
+    "figures/03_conductive_feedstocks/03d_feedstock_selected.tmp.html",
+    "figures/03_conductive_feedstocks/03c_feedstock_categories.tmp.html",
+    "figures/03_conductive_feedstocks/03b_feedstock_state_of_the_art.tmp.html",
+    "figures/03_conductive_feedstocks/03a_feedstock_overview.tmp.html",
+    "figures/01_soft_magnetic_bsat_vs_mu/01g_pa6_compounds_table.tmp.html",
+    "figures/01_soft_magnetic_bsat_vs_mu/01f_pa12_compounds_table.tmp.html",
+    "figures/01_soft_magnetic_bsat_vs_mu/01e_grades_per_matrix_bars.tmp.html",
+    "notes/hardware/Conductive feedstocks/State of the art/Low-melt alloy hybrids timeline.md",
     "notes/papers/pengPlasticsHoldingMetallic2023.md",
-    "notes/hardware/AM feedstock map/State of the art/Categories/Metal-filled polymers.md",
-    "notes/papers/ladd3DPrintingFree2013.md",
-    "notes/hardware/AM feedstock map/State of the art/Lit/Lit - EGaIn.md",
-    "notes/papers/lazarusCreating3DPrinted2019.md",
-    "notes/papers/zrnicResistivitySurfaceTension1969.md",
-    "notes/hardware/AM feedstock map/State of the art/Categories/Liquid metals.md",
-    "notes/companies/active/MATE Co.md",
-    "notes/companies/active/Togo Seisakusho.md",
-    "notes/hardware/AM feedstock map/State of the art/Lit/Lit - MATE Zn powder + low-melt.md",
-    "notes/hardware/AM feedstock map/State of the art/Lit/Lit - Tan and Low Ni + SnAgCu printed tracks.md",
-    "notes/hardware/materials/unfilled material categories/Unfilled materials printability evaluation criteria.md",
-    "notes/hardware/AM feedstock map/State of the art/Lit/Lit - Siemens PPS + Sn-Zn alloy + Cu fibre.md",
+    "notes/research directions/Powder-based low-melt alloy composite printing.md",
+    "notes/hardware/Conductive feedstocks/State of the art/Low-melt alloy hybrids/Low-melt alloy hybrids.md",
+    "notes/hardware/Conductive feedstocks/State of the art/Low-melt alloy hybrids/Entries/JST ABS + Sn-Cu-Ni solder + Cu powder.md",
+    "notes/hardware/Conductive feedstocks/State of the art/Low-melt alloy hybrids/Entries/SCHULATEC TinCo 50.md",
+    "notes/hardware/Conductive feedstocks/State of the art/Low-melt alloy hybrids/Entries/MATE Zn powder + low-melt.md",
+    "notes/hardware/Conductive feedstocks/State of the art/Low-melt alloy hybrids/Entries/Togo Seisakusho and MATE Zn powder + low-melt.md",
+    "notes/hardware/Conductive feedstocks/State of the art/Low-melt alloy hybrids/Entries/Fraunhofer IFAM.md",
+    "notes/hardware/Conductive feedstocks/State of the art/Material choosing criteria.md",
+    "notes/hardware/Conductive feedstocks/State of the art/State-of-the-art evaluation criteria.md",
+    "notes/hardware/Conductive feedstocks/State of the art/Low-melt alloy hybrids/Entries/TE IM.md",
+    "notes/hardware/Conductive feedstocks/State of the art/Low-melt alloy hybrids/Entries/Siemens PA6 + Sn-Zn alloy + Cu fibre.md",
+    "notes/hardware/Conductive feedstocks/State of the art/Low-melt alloy hybrids/Entries/Siemens PPS + Sn-Zn alloy + Cu fibre.md",
+    "notes/hardware/Conductive feedstocks/State of the art/Low-melt alloy hybrids/Entries/TE AM.md",
+    "notes/hardware/Conductive feedstocks/State of the art/Low-melt alloy hybrids/Entries/Tan and Low Ni + SnAgCu printed tracks.md",
+    "notes/hardware/Conductive feedstocks/State of the art/Sintered metals/Virginia Tech Nanosilver ink.md",
+    "notes/hardware/Conductive feedstocks/State of the art/Sintered metals/Sintered metals.md",
+    "notes/hardware/Conductive feedstocks/State of the art/Sintered metals/Markforged Copper.md",
+    "notes/hardware/Conductive feedstocks/State of the art/Metal-filled polymers/RTP EMI 161.md",
+    "notes/hardware/Conductive feedstocks/State of the art/Metal-filled polymers/Multi3D Electrifi Pellets.md",
+    "notes/hardware/Conductive feedstocks/State of the art/Metal-filled polymers/Multi3D Electrifi HT Filament.md",
+    "notes/hardware/Conductive feedstocks/State of the art/Metal-filled polymers/Multi3D Electrifi Filament.md",
+    "notes/hardware/Conductive feedstocks/State of the art/Metal-filled polymers/Metal-filled polymers.md",
+    "notes/hardware/Conductive feedstocks/State of the art/Metal-filled polymers/Lei Ag flake PVB filament.md",
     "Untitled.canvas"
   ]
 }

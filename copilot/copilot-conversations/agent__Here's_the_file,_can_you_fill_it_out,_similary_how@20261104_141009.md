@@ -2656,7 +2656,7 @@ If you meant specific notes, tell me which ones and I'll check them directly.
 **user**: I got a new electrically conductive material
 [Timestamp: 2026/11/12 14:22:28]
 
-**ai**: The draft note is in `info/validate/`: [[A. Schulman SCHULATEC TinCo 50 PA6]].
+**ai**: The draft note is in `info/validate/`: [[SCHULATEC TinCo 50]].
 
 **Summary:**
 - **Matrix:** PA6, delivered as pellets.

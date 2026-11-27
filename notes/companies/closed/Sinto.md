@@ -17,7 +17,7 @@ Contacts:
 ## Investigation
 | Time       | Action                                                                                                                                                         |
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 06/11/2026 I found a patent US6342680B1, and its the same [[Lit - JST ABS + Sn-Cu-Ni solder + Cu powder]]. This company helped JST produce it, so I reached out to them. t  |
+| 06/11/2026 I found a patent US6342680B1, and its the same [[JST ABS + Sn-Cu-Ni solder + Cu powder]]. This company helped JST produce it, so I reached out to them. t  |
 ## Communication
 
 | Timestamp        | Status    | Who? | Type            | Summary                                                                                 | Email link                                          |

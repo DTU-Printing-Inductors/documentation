@@ -17,7 +17,7 @@ Contacts:
 ## Investigation
 | Time       | Action                                                                    |
 | ---------- | ------------------------------------------------------------------------- |
-| 26/11/2026 | I found a patent [[Lit - Togo Seisakusho and MATE Zn powder + low-melt]]. |
+| 26/11/2026 | I found a patent [[Togo Seisakusho and MATE Zn powder + low-melt]]. |
 ## Communication
 
 | Timestamp        | Status  | Who? | Type            | Summary                                                 | Email link                                         |

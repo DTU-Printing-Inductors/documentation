@@ -9,7 +9,7 @@ DOI: "10.3390/s20164542"
 Cite Key: "[@barsipalmicProcessParametersFFF2020]"
 Entry: "[[sensors-20-04542.pdf]]"
 ---
-This is a great paper I could repeat but for [[Link - SCHULATEC TinCo 50]]
+This is a great paper I could repeat but for [[SCHULATEC TinCo 50]]
 ## Source
 
 ## Interpretation

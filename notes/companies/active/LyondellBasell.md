@@ -16,7 +16,7 @@ Contacts:
 ## Investigation
 | Time       | Action                                                                                                             |
 | ---------- | ------------------------------------------------------------------------------------------------------------------ |
-| 18/11/2026 | This is the company that bought A. Schulman, so I am writing to ask about [[A. Schulman SCHULATEC TinCo 50 PA6]] . |
+| 18/11/2026 | This is the company that bought A. Schulman, so I am writing to ask about [[SCHULATEC TinCo 50]] . |
 ## Communication
 
 | Timestamp        | Status  | Who? | Type            | Summary                                                                                                                        | Email link      |

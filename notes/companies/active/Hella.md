@@ -19,7 +19,7 @@ Contacts:
 ## Investigation
 | Time       | Action                                                                               |
 | ---------- | ------------------------------------------------------------------------------------ |
-| 18/11/2026 | Found a mention, that [[A. Schulman SCHULATEC TinCo 50 PA6]] was developed for Hella |
+| 18/11/2026 | Found a mention, that [[SCHULATEC TinCo 50]] was developed for Hella |
 ## Communication
 
 | Timestamp        | Status   | Who? | Type          | Summary                                                                                                                                                                                                                          | Email link         |

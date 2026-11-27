@@ -1,0 +1,51 @@
+filters:
+  and:
+    - file.inFolder("notes/hardware/Conductive feedstocks/State of the art/Low-melt alloy hybrids")
+    - '!note["Entry type"].isEmpty()'
+formulas:
+  last_update: file.mtime.format("DD/MM/YYYY HH:mm")
+properties:
+  formula.last_update:
+    displayName: Last update
+views:
+  - type: table
+    name: By contact status
+    groupBy:
+      property: Plot group
+      direction: ASC
+    order:
+      - file.name
+      - Entry type
+      - Plot tag
+      - Manufacturer
+      - Matrix
+      - Filler
+      - Volume resistivity (Ω·m)
+      - Feedstock format
+      - Printed
+      - Commercial status
+      - Value basis
+      - Status
+      - formula.last_update
+    sort:
+      - property: Volume resistivity (Ω·m)
+        direction: ASC
+  - type: table
+    name: By entry type
+    groupBy:
+      property: Entry type
+      direction: ASC
+    order:
+      - file.name
+      - Plot group
+      - Plot tag
+      - Manufacturer
+      - Matrix
+      - Filler
+      - Volume resistivity (Ω·m)
+      - Printed
+      - Value basis
+      - References
+    sort:
+      - property: Volume resistivity (Ω·m)
+        direction: ASC

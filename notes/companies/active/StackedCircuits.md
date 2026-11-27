@@ -20,7 +20,7 @@ Contacts:
 | ---------- | -------------------------------------------------------------------------------- |
 | 09/11/2026 | Skimmed through their whole website. They are developing an all-metal filament,/ |
 ## Products
-- [[Product - StackedCircuits]]
+- [[StackedCircuits filament]]
 
 ## Communication
 

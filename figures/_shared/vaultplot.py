@@ -62,6 +62,14 @@ def compile_filter(node):
             hit = tag in [str(t).lstrip("#") for t in tags]
             return not hit if neg else hit
         return has_tag
+    m = re.fullmatch(r'(!)?\s*note\[\s*"(.+?)"\s*\]\.isEmpty\(\)', s)
+    if m:
+        neg, prop = bool(m.group(1)), m.group(2)
+        def is_empty(n, p, prop=prop, neg=neg):
+            v = n.get(prop)
+            hit = v is None or v == [] or (isinstance(v, str) and not v.strip())
+            return not hit if neg else hit
+        return is_empty
     m = re.fullmatch(r'(?:note\[\s*"(.+?)"\s*\]|note\.(\S+)|([^=!]+?))\s*(==|!=)\s*"(.*)"', s)
     if m:
         prop = (m.group(1) or m.group(2) or m.group(3)).strip()
