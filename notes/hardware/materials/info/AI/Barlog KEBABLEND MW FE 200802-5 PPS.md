@@ -24,7 +24,7 @@ Thermal conductivity in-plane (W/m·K): n/a
 Thermal conductivity through-plane (W/m·K): n/a
 Thermal conductivity directional standard: n/a
 MOQ: n/a
-Price: n/a
+Price (DKK/kg): n/a
 Lead time: n/a
 Status: Identified
 Datasheet: "[[Barlog_KEBABLEND_MW_FE_200802-5_PPS.pdf]]"

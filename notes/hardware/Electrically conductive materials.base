@@ -23,7 +23,7 @@ views:
       - Surface resistivity (Ω/sq)
       - Surface resistance (Ω)
       - Volume resistivity (Ω·m)
-      - Price
+      - Price (DKK/kg)
       - Lead time
       - Supplier
       - Status

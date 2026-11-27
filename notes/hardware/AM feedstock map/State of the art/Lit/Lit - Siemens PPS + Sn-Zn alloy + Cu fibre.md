@@ -22,7 +22,7 @@ Thermal conductivity in-plane (W/m·K): n/a
 Thermal conductivity through-plane (W/m·K): n/a
 Thermal conductivity directional standard: n/a
 MOQ: n/a
-Price: n/a
+Price (DKK/kg): n/a
 Lead time: n/a
 Status: To validate
 Datasheet: n/a
@@ -34,6 +34,8 @@ Plots:
   - Zoom
 Commercial status: Patent
 Plot label: Siemens PPS
+Plot tag: "Same patent, PPS matrix"
+Plot group: Commercialised, now discontinued
 Source note: n/a
 Requires sintering: false
 Printed: false

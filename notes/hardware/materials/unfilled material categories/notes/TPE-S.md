@@ -12,6 +12,9 @@ Crystallinity (%): "0"
 Max permeability:
 Max permeability compound:
 HDT at 0.46 MPa (°C): "20"
+CTE (×10⁻⁵ /°C): "16"
+Mould temperature (°C): "70"
+Chamber: 5
 ---
 # TPE-S
 
@@ -22,3 +25,6 @@ Surface energy - read from fig 7. around 37 https://www.mdpi.com/2073-4360/12/4/
 Crystallinity - 0 as it's designed to be amourphous
 Water absorbtion - 0.3 https://www.azom.com/article.aspx?ArticleID=873
 HDT 0.45 MPA - 20 https://www.azom.com/article.aspx?ArticleID=873
+CTE - 16 - https://www.azom.com/article.aspx?ArticleID=873
+Mould temp - 70 https://www.azom.com/article.aspx?ArticleID=873
+Chamber - open https://filamentcheatsheet.com/filaments/tpe/

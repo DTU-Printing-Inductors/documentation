@@ -50,7 +50,7 @@ MATRIX_KEY = "Matrix"
 
 # Criteria the base calculates from their value property (see the base's formulas): no score property.
 CALCULATED = {"Processing temperature", "Shrinkage", "Moisture", "Surface energy", "Crystallinity",
-              "Permeability", "Heat deflection temperature"}
+              "Permeability", "Heat deflection temperature", "Thermal expansion"}
 
 COUNT_PROP = "Soft magnetic grades"
 AVAILABILITY_PROP = "Soft magnetic availability"
@@ -70,6 +70,8 @@ VALUE_PROPS = [
     "Water absorption (%)",
     "Surface energy (mN/m)",
     "HDT at 0.46 MPa (°C)",
+    "CTE (×10⁻⁵ /°C)",
+    "Mould temperature (°C)",
 ]
 
 # Built-in spellings (comparison key -> note name); anything else is matched through the polymer

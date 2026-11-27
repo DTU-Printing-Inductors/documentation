@@ -1,6 +1,6 @@
 ---
 Grade: JST ABS + Sn-Cu-Ni solder + Cu powder
-Manufacturer: n/a
+Manufacturer: "[[Sinto]]"
 Supplier: n/a
 Type: Research composite
 Functionality: n/a
@@ -22,7 +22,7 @@ Thermal conductivity in-plane (W/m·K): n/a
 Thermal conductivity through-plane (W/m·K): n/a
 Thermal conductivity directional standard: n/a
 MOQ: n/a
-Price: n/a
+Price (DKK/kg): n/a
 Lead time: n/a
 Status: Validated
 Datasheet: n/a
@@ -34,6 +34,8 @@ Plots:
   - Zoom
 Commercial status: Patent
 Plot label: JST ABS
+Plot tag: Sinto, never commercialised · take the recipe to manufacturer?
+Plot group: Not commercialised
 Source note: n/a
 Requires sintering: false
 Printed: false

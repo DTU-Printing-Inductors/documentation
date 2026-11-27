@@ -10,7 +10,7 @@ Filler loading: n/a
 Size: n/a
 Permeability: "21"
 MOQ: n/a
-Price: n/a
+Price (DKK/kg): n/a
 Status: Identified
 Datasheet: "[[Toda_Kogyo_SP-L336.pdf]]"
 Lead time: n/a

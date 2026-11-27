@@ -10,7 +10,7 @@ Filler loading: n/a
 Size: n/a
 Permeability: "6"
 MOQ: n/a
-Price: n/a
+Price (DKK/kg): n/a
 Status: Identified
 Datasheet: "[[Toda_Kogyo_SP-M530.pdf]]"
 Lead time: n/a

@@ -22,7 +22,7 @@ Thermal conductivity in-plane (W/m·K): 4
 Thermal conductivity through-plane (W/m·K): 1.5
 Thermal conductivity directional standard: ASTM E 1461-92
 MOQ: n/a
-Price: n/a
+Price (DKK/kg): n/a
 Lead time: n/a
 Status: Identified
 Datasheet: "[[LATI_LATICONTHER_62_CP6-650-V0HF1.pdf]]"

@@ -14,14 +14,15 @@ Thermal conductivity directional standard: n/a
 Size: n/a
 Permeability: 30-45
 MOQ: 1 kg
-Price: 150 eur/kg
-Status: Dismissed, low permeability
+Price (DKK/kg): "1125"
+Status: Identified
 Datasheet: "[[Neosid_PFS4.pdf]]"
 Lead time: in stock
 Processing instructions: n/a
 Functionality: Soft magnetic
 Permeability geometry: " d28/22 t4.8mm and d28/22mm t1.1mm"
 Magnetic saturation (T): "0.2"
+Price: "1125"
 ---
 ## Permeability measuring geometry
 Permeability - 60 - ᴓ 28-22 x h1,1 mm

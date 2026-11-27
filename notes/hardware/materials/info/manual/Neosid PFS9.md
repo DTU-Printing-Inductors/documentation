@@ -14,8 +14,8 @@ Thermal conductivity directional standard: n/a
 Size: n/a
 Permeability: 50-80
 MOQ: 1 kg
-Price: 150 eur/kg
-Status: Waiting for info
+Price (DKK/kg): "1125"
+Status: Identified
 Datasheet: "[[Neosid_PFS9.pdf]]"
 Lead time: in stock
 Processing instructions: n/a

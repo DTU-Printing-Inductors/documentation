@@ -16,11 +16,13 @@
     "Process simplicity": "number",
     "Implementation simplicity": "number",
     "Hardware readiness": "number",
-    "Bonding to PA": "number",
+    "Bonding to polymers": "number",
     "Deposition physics": "number",
     "Material availability": "number",
     "Fumes": "number",
     "Surface energy": "number",
-    "Printing evidence": "number"
+    "Printing evidence": "number",
+    "Chamber": "number",
+    "Manufacturer": "multitext"
   }
 }

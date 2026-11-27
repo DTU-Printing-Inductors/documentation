@@ -66,7 +66,7 @@ Thermal conductivity in-plane (W/m·K):
 Thermal conductivity through-plane (W/m·K):
 Thermal conductivity directional standard:
 MOQ: n/a
-Price: n/a
+Price (DKK/kg): n/a
 Lead time: n/a
 Status: To validate
 Datasheet: "[[Manufacturer_Grade.pdf]]"   # basename link; use the full path only if the basename exists twice

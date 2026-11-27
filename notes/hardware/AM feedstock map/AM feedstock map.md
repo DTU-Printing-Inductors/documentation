@@ -2,7 +2,7 @@
 
 Two figures of volume resistivity (Ω·m) for the review, generated from the entries in [[AM feedstock map.base]]:
 
-1. **Overview**: commercial AM feedstocks from insulators to metals, kept general. One thick bar per category over the ESD / conductive / EMI / metal bands, plus a box marking the state-of-the-art window. No format or product detail: a row that has no `Area` entry gets one bar spanning its products.
+1. **Overview**: commercial AM feedstocks from insulators to metals, kept general. One thick bar per category showing its commercial span only (research and patents are left to 03b/03c), plus a box marking the state-of-the-art window, labelled at its top. No background bands. No format or product detail: a row that has no `Area` entry gets one bar spanning its products.
 2. **State of the art by availability** (`03b_feedstock_state_of_the_art`): the near-metal window, rows from `Commercial status` (Commercially available, Research, Patents); colour repeats the row, shape = feedstock format (filament ● / pellet ■ / ink ▲ / molded ◆), hollow = requires sintering, bars = ranges.
 3. **State of the art by category** (`03c_feedstock_categories`): the same window (1e-8 to 1e-3 Ω·m) drawn as a ladder. This is where the detail goes.
    - **rows** = the group notes in `State of the art/Categories/`. Each group's row holds every material linked in its `## Material selection` table (links to a material note are matched to the plot entry whose `Source note` points at it). Rows are sorted by their members' median conductivity, lowest at the top. A new group note becomes a new row; the script warns about links that match no entry and about state-of-the-art entries that are in no group. The groups (how the conducting path forms):
@@ -21,6 +21,8 @@ Two figures of volume resistivity (Ω·m) for the review, generated from the ent
    - **top axis** = conductivity relative to copper (% IACS)
    - **labels**: entries in the same row from the same manufacturer share one label (e.g. "Electrifi (3 grades)", "Siemens PA6/PPS"); a label pushed two slots out gets a leader line. Names, values and printed status for each entry are in the HTML hover
 
+4. **Selected material per category** (`03d_feedstock_selected`): the same window and rows as 03c, styled like the overview (no legend, row name beside its bar, dashed row dividers). Each row shows one bar spanning all the group's entries (commercial, research and patents, the same span as 3c's band) and one white marker with a bold label for the group's `Selected material`. Bulk metals are dashed lines and % IACS is on the top axis. A group with no `Selected material` gets a warning and no marker. The subfolder `03d_build/` holds the same figure built up one category at a time in row order (`03d_1_metal-filled-polymers.png` … `03d_6_sintered-metals.png`). Every frame has the same axes and size, so the images line up when stepped through on slides.
+
 **Gap claim (to re-check: Kupros Cu29 at ~1.2e-7 Ω·m and the Heraeus silver ink at 7e-7 Ω·m are commercial and sit inside this range; the gap strip was removed from the plot):** no commercial feedstock that works as printed, without sintering, sits between about 1e-7 and 1e-5 Ω·m. Only injection-molded research and molding compounds reach that range (Siemens/JST alloy hybrids, TinCo 50, silver-flake filaments). Sintered copper bound-metal/MIM gets below it, but only after ~1000 °C sintering, which a co-printed PA12-FeSiAl core can't survive.
 
 ![[03a_feedstock_overview.png]]
@@ -29,11 +31,13 @@ Two figures of volume resistivity (Ω·m) for the review, generated from the ent
 
 ![[03c_feedstock_categories.png]]
 
+![[03d_feedstock_selected.png]]
+
 Run from the vault root:
 ```bash
 uv run figures/03_am_feedstock_map/make.py
 ```
-Output in `figures/03_am_feedstock_map/`: `03a_feedstock_overview`, `03b_feedstock_state_of_the_art` and `03c_feedstock_categories` (each .png/.html).
+Output in `figures/03_am_feedstock_map/`: `03a_feedstock_overview`, `03b_feedstock_state_of_the_art`, `03c_feedstock_categories` and `03d_feedstock_selected` (each .png/.html).
 
 ## Rows (`Plot category`)
 Order is set in the script (`ROW_ORDER`, `ZOOM_ROW_ORDER`). New categories are appended at the bottom.
@@ -45,13 +49,13 @@ Overview:
 4. Carbon fibre-filled
 5. Carbon black
 6. Graphene / CNT
-7. Metal-polymer: built from the *Metal-filled polymers* and *Low-melt alloy hybrids* entries, which the script folds into this row (`OVERVIEW_ROW_OF`). Includes molding-only compounds (TinCo 50, RTP EMI 161). The commercial span is solid and the extension from research and patents is drawn lighter.
-8. Bound metal / MIM (sintered): also takes the *Sintered metals* entries, but only its area entry is drawn
+7. Metal-polymer: metal particles held in a polymer. Built from the *Metal-filled polymers*, *Low-melt alloy hybrids* and *Cured inks and pastes* groups (`OVERVIEW_ROW_OF`). Includes molding-only compounds (TinCo 50, RTP EMI 161).
+8. Metals: no polymer in the conducting path. Built from the *Low-melt alloy filaments*, *Liquid metals* and *Sintered metals* groups plus the bound-metal/MIM area entry.
 9. Bulk metals (reference)
 
-State of the art (category plot): rows come from the group notes, not from `Plot category`. `Plot category` still decides the overview row (via `OVERVIEW_ROW_OF`).
+The entries of the six groups feed the overview whether or not their `Plots` lists Overview, so the two metal rows always match 03c.
 
-Bands use `Plot category: Bands`.
+State of the art (category plot): rows come from the group notes, not from `Plot category`. `Plot category` still decides the overview row (via `OVERVIEW_ROW_OF`).
 
 ## How to add an entry
 Give the note a prefix so it never shares a name with a material note, and put it in the folder for that prefix:
@@ -66,7 +70,6 @@ The folder is only for keeping things tidy: the base reads both folders, and `Pl
 | `Area - ` | `Range` | `Volume resistivity (Ω·m): "lo-hi"`, e.g. `"6.5e-2-4.8e-1"`. Areas known only as surface resistance go in `Surface resistance (Ω)` and are drawn hatched | **`## Sources`** listing every paper/datasheet and the value it supports, plus a `## To validate` checklist |
 | `Link - ` | `Product` | Only plot properties + `Source note: "[[material note]]"`. The value, manufacturer and format are read from the material note (`Feedstock format` here is used only if the material note has none) | |
 | `Lit - ` | `Literature` | `Commercial status: Research`, `Plots: [Zoom]`. Zoom only | |
-| `Band - ` | `Band` | Background band; range in `Volume resistivity (Ω·m)` | Source of the definition |
 | `Ref - ` | `Reference` | Bulk metals | |
 
 - **`Plots`:** `Overview`, `Zoom`, both, or empty (kept as a record, not drawn).
@@ -87,5 +90,5 @@ The folder is only for keeping things tidy: the base reads both folders, and `Pl
   - [[Area - Graphene and CNT filaments]]: Nowka et al. 2024
   - [[Area - Sintered copper bound metal and MIM]]: Sakib-Uz-Zaman & Khondoker 2023 review
 - [[Product - Amolen Conductive PLA]]: the quoted 1.5 Ω·cm vs the measured 22.33 Ω·cm don't agree
-- Every band and bulk-metal note: cite the primary standard / handbook
+- Every bulk-metal note: cite the primary standard / handbook
 

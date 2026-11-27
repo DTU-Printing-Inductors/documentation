@@ -14,7 +14,7 @@ Thermal conductivity through-plane (W/m·K): n/a
 Thermal conductivity directional standard: n/a
 Size: n/a
 MOQ: 25 kg
-Price: 20 euro/kg
+Price (DKK/kg): "150"
 Status: Rejected
 Datasheet: "[[Arkema_Rilsamid_AMNO_TLD.pdf]]"
 Lead time: December

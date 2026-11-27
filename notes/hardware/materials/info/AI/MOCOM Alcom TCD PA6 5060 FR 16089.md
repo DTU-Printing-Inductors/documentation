@@ -21,7 +21,7 @@ Thermal conductivity through-plane (W/m·K): 1.1
 Thermal conductivity directional standard: ASTM E 1461
 Dielectric properties: Dielectric strength 33 kV/mm, IEC 60243-1; CTI 600, IEC 60112
 MOQ: n/a
-Price: n/a
+Price (DKK/kg): n/a
 Status: Identified
 Datasheet: "[[MOCOM_ALCOM_TCD_PA6_5060_FR_16089.pdf]]"
 Lead time: n/a

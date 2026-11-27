@@ -10,10 +10,11 @@ Filler loading: n/a
 Size: n/a
 Permeability: "10.5"
 MOQ: n/a
-Price: n/a
+Price (DKK/kg): n/a
 Status: Identified
 Datasheet: "[[Toda_Kogyo_SP-I247AEN.pdf]]"
 Lead time: n/a
 Processing instructions: n/a
 Functionality: Soft magnetic
+Magnetic saturation (T): 1.22*
 ---

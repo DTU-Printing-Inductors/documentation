@@ -31,11 +31,13 @@ In LaTeX, point to this folder once and include by ID:
 
 | ID | Figure | Variants |
 |---|---|---|
-| 01 | Soft magnetic materials: saturation vs permeability | a: matrix colours + ordered x, b: matrix colours, c: one colour |
+| 01 | Soft magnetic materials: saturation vs permeability | a: matrix colours + ordered x, b: matrix colours, c: one colour, d: permeability per compound (bars) over the permeability score bands, e: soft magnetic grades per matrix (bars) over the availability score bands, f: table of the PA12 compounds, g: table of the PA6 compounds (sorted by permeability, ordered in bold; PNG + SVG + HTML) |
 | 02 | Soft magnetic compound search (Sankey) | |
 | 03 | AM feedstock resistivity map | a: overview, b: state of the art by availability, c: state of the art by category (see below) |
-| 04 | Unfilled polymer scores | a: stacked bars, full assessment, b: stacked bars, printability vs references, c: top 3 as rows, criteria as columns grouped by category (green 5 → grey 3 → red 1, faded where all three score the same) |
+| 04 | Unfilled polymer scores | a: stacked bars, full assessment, b: stacked bars, printability vs references, c: top 3 as rows, criteria as columns grouped by category (green 5 → grey 3 → red 1, faded where all three score the same), d: top 3 "choose by priority" cards (wording in `CARDS` in the script; PNG + SVG) |
 
-**Note on 04:** nothing about the scoring is written in the script. Criteria and weights come from the `W` properties of the criteria note, the bands from its bullet lists, which criteria count and which polymers show from the two bases, and the values from the polymer notes. If a band in a base differs from the criteria note, the script prints a warning.
+| 05 | Printability tree: categories (with category weight) and their criteria | a: overview, b–d: one category highlighted each, for slides, e: overview with criterion weights, f: suitability tree (Printability + Application), g: f with criterion weights (PNG + SVG) |
 
-**Note on 03:** `make.py` here writes only 03a and 03b. 03c and the current 03a/03b images were made on 2026-11-20 by a newer version of the script that is no longer on disk, so they haven't been regenerated. Running `make.py` would overwrite 03a/03b with the older version's output.
+**Note on 04:** nothing about the scoring is written in the script. Criteria and weights come from the criteria note (`C` = category weight, `W` = share within the category, effective weight C × W; totals in points), the bands from its bullet lists, which criteria count and which polymers show from the two bases, and the values from the polymer notes. If a band in a base differs from the criteria note, the script prints a warning.
+
+**Note on 03:** `make.py` writes 03a, 03b, 03c and 03d (one bar and the selected material per group, styled like 03a). 03c was rebuilt on 2026-11-26 from the spec in `AM feedstock map.md` (the 2026-11-20 version of the script was lost). Its rows come from the group notes in `State of the art/Categories/`: an entry only appears in 03c once it is linked in its group's `## Material selection` table. The ring marks the group's `Selected material`; while that property is empty, it marks the table row whose reasoning starts with "Selected" or "Chosen" (or a group's only member).

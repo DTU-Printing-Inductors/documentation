@@ -22,7 +22,7 @@ Thermal conductivity in-plane (W/m·K): n/a
 Thermal conductivity through-plane (W/m·K): n/a
 Thermal conductivity directional standard: n/a
 MOQ: n/a
-Price: 3166 eur/kg
+Price (DKK/kg): 3166 eur/kg
 Lead time: n/a
 Status: To validate
 Datasheet: n/a

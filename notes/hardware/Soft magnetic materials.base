@@ -23,7 +23,7 @@ views:
       - Permeability
       - Permeability geometry
       - Magnetic saturation (T)
-      - Price
+      - Price (DKK/kg)
       - Lead time
       - Supplier
       - Status

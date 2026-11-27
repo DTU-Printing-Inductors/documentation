@@ -47,7 +47,7 @@ views:
         direction: ASC
     columnSize:
       file.name: 170
-      note.Found: 220
+      note.Found: 351
       note.Not found: 180
       formula.not_checked: 220
       note.Contacts: 360

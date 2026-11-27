@@ -21,7 +21,7 @@ Thermal conductivity through-plane (W/m·K): n/a
 Thermal conductivity directional standard: n/a
 Dielectric properties: Electric strength 39 kV/mm, IEC 60243-1; CTI 275, IEC 60112
 MOQ: n/a
-Price: n/a
+Price (DKK/kg): n/a
 Status: Identified
 Datasheet: "[[Covestro_Makrolon_TC110_FR.pdf]]"
 Lead time: n/a

@@ -9,7 +9,7 @@ Filler: n/a
 Filler loading: n/a
 Size: n/a
 MOQ: 100 g
-Price: 970 eur/kg
+Price (DKK/kg): "7250"
 Status: Identified
 Datasheet: n/a
 Lead time: n/a

@@ -1,9 +1,9 @@
 ---
-Bonding to PA: 5
+Bonding to polymers: 5
 Conductivity: 2
 Material availability: 4
 Deposition physics: 4
-Selected material:
+Selected material: "[[Product - Fraunhofer IFAM]]"
 Sintering required: No
 Hardware readiness: 5
 ---
@@ -19,3 +19,5 @@ Hardware readiness: 5
 | [[Lit - Siemens PPS + Sn-Zn alloy + Cu fibre]]   | Disregarded, patent only                    |
 | [[Lit - Siemens PA6 + Sn-Zn alloy + Cu fibre]]   | Disregarded, patent only                    |
 | [[Lit - JST ABS + Sn-Cu-Ni solder + Cu powder]]  | Disregarded, patent only                    |
+| [[Lit - Togo Seisakusho and MATE Zn powder + low-melt]] | Disregarded, patent only (inquiry to Togo Seisakusho) |
+| [[Lit - MATE Zn powder + low-melt]]              | Disregarded, patent only (inquiry to MATE via HAWA) |

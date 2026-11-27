@@ -10,7 +10,7 @@ Filler loading: 86%
 Size: n/a
 Permeability: 39-74
 MOQ: 1 kg
-Price: 70 eur
+Price (DKK/kg): "525"
 Status: Rejected due to lead time
 Datasheet: "[[Mate_Co_TS-3S50.pdf]]"
 Lead time: Jan 2027

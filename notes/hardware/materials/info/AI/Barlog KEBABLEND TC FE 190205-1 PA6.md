@@ -23,7 +23,7 @@ Thermal conductivity in-plane (W/m·K): 2
 Thermal conductivity through-plane (W/m·K): 1
 Thermal conductivity directional standard: DIN EN 821
 MOQ: n/a
-Price: n/a
+Price (DKK/kg): n/a
 Lead time: n/a
 Status: Identified
 Datasheet: "[[Barlog_KEBABLEND_TC_FE_190205-1_PA6.pdf]]"

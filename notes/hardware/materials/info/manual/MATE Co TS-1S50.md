@@ -10,7 +10,7 @@ Filler loading: 86%
 Size: n/a
 Permeability: 30-60
 MOQ: 1 kg*
-Price: 70 eur
+Price (DKK/kg): "525"
 Status: Ordered
 Datasheet: "[[Mate_Co_TS-1S50.pdf]]"
 Lead time: in stock

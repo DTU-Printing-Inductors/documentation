@@ -1,8 +1,8 @@
 ---
-W Bonding to PA: 0.5
+W Bonding to polymers: 0.5
 W Deposition physics: 1
 W Material availability: 1
-W Conductivity: 0.75
+W Conductivity: 1
 W Hardware readiness: 0.75
 ---
 ## Matrix
@@ -22,9 +22,9 @@ Ranked by in order of their relative positions on the conductivity scale.
 - **3:** 
 - **2:** 
 - **1:** The worst
-### Bonding to PA
-Can the category, by how it bonds, attach to PA?
-- **5:** The polymer matrix can itself be PA, so it fuses.
+### Bonding to polymers
+Can the category, by how it bonds, attach to polymers?
+- **5:** The polymer matrix can be matched with other polymers, so it fuses.
 - **3:** Needs mechanical interlock or an adhesive layer.
 - **1:** Doesn’t wet or bond, needs encapsulation.
 

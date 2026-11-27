@@ -20,7 +20,7 @@ Thermal conductivity through-plane (W/m·K): n/a
 Thermal conductivity directional standard: n/a
 Dielectric properties: Electric strength 34 kV/mm, IEC 60243-1; CTI 600, IEC 60112
 MOQ: n/a
-Price: n/a
+Price (DKK/kg): n/a
 Status: Identified
 Datasheet: "[[Envalior_Durethan_BTC965FM30.pdf]]"
 Lead time: n/a

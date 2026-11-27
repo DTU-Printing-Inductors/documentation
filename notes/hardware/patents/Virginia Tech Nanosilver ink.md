@@ -9,7 +9,7 @@ Filler: n/a
 Filler loading: n/a
 Size: n/a
 MOQ: n/a
-Price: n/a
+Price (DKK/kg): n/a
 Status: Identified
 Datasheet: "[[Virginia_Tech_Nanosilver_ink_US8257795.pdf]]"
 Lead time: n/a

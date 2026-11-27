@@ -26,7 +26,7 @@ views:
       - Thermal conductivity integral (W/m·K)
       - Thermal conductivity in-plane (W/m·K)
       - Thermal conductivity through-plane (W/m·K)
-      - Price
+      - Price (DKK/kg)
       - Lead time
       - Supplier
       - Status

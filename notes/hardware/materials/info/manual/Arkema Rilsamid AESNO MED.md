@@ -14,7 +14,7 @@ Thermal conductivity through-plane (W/m·K): n/a
 Thermal conductivity directional standard: n/a
 Size: n/a
 MOQ: n/a
-Price: n/a
+Price (DKK/kg): n/a
 Status: Requested
 Datasheet: "[[Arkema_Rilsamid_AESNO_MED.pdf]]"
 Lead time: n/a

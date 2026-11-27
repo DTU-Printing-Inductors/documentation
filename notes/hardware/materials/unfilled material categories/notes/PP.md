@@ -12,6 +12,9 @@ Crystallinity (%): "45"
 Max permeability: 28
 Max permeability compound: "[[Toda Kogyo MSP-A325]]"
 HDT at 0.46 MPa (°C): "80"
+CTE (×10⁻⁵ /°C): "17"
+Mould temperature (°C): "60"
+Chamber: 3
 ---
 # PP
 
@@ -19,3 +22,4 @@ HDT at 0.46 MPa (°C): "80"
 Processing temp - 220 - 250 https://www.simplify3d.com/resources/materials-guide/polypropylene/
 Crystallinity - 30 - 60 https://link.springer.com/chapter/10.1007/978-3-030-12903-3_4
 HDT - 80 - 100 from SpecialChem took Copolymer as it's the lower, and we don't know if they're copolymer or homopolymer
+Chamber - enclosure https://www.simplify3d.com/resources/materials-guide/polypropylene/

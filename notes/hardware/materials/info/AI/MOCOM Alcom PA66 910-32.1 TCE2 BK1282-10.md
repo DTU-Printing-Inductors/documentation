@@ -21,7 +21,7 @@ Thermal conductivity through-plane (W/m·K): 2
 Thermal conductivity directional standard: ASTM E 1461
 Dielectric properties: CTI 600, IEC 60112
 MOQ: n/a
-Price: n/a
+Price (DKK/kg): n/a
 Status: Identified
 Datasheet: "[[MOCOM_ALCOM_PA66_910-32.1_TCE2_BK1282-10.pdf]]"
 Lead time: n/a

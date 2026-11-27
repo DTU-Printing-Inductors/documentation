@@ -21,7 +21,7 @@ Thermal conductivity in-plane (W/m·K): n/a
 Thermal conductivity through-plane (W/m·K): n/a
 Thermal conductivity directional standard: n/a
 MOQ: n/a
-Price: n/a
+Price (DKK/kg): n/a
 Status: Identified
 Datasheet: "[[MOCOM_ALCOM_TPU_810-3070.1_CF15.pdf]]"
 Lead time: n/a

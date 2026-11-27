@@ -20,7 +20,7 @@ views:
       - Filler loading
       - Matrix
       - MOQ
-      - Price
+      - Price (DKK/kg)
       - Lead time
       - Supplier
       - Status

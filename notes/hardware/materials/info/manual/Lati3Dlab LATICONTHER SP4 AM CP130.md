@@ -13,7 +13,7 @@ Thermal conductivity through-plane (W/m·K): "2.3"
 Thermal conductivity directional standard: ASTM E 1461-92
 Size: n/a
 MOQ: n/a
-Price: n/a
+Price (DKK/kg): n/a
 Status: Identified
 Datasheet: "[[Lati3Dlab_LATICONTHER_SP4_AM_CP1_30.PDF]]"
 Lead time: n/a

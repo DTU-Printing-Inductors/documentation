@@ -1,11 +1,11 @@
 ---
-Bonding to PA:
+Bonding to polymers:
 Conductivity:
 Deposition physics: 
 Adaption maturity:
 Availability:
 Material availability: 
-Selected material:
+Selected material: "[[Product - Markforged Copper]]"
 Sintering required: Yes
 Hardware readiness:
 ---

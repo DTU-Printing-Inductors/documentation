@@ -27,14 +27,12 @@ STEPS = [
     ("Soft magnetic compounds -> polymer notes", "tools/sync_polymer_notes.py", ["--write"]),
     ("Figure 01: saturation vs permeability", "figures/01_soft_magnetic_bsat_vs_mu/make.py", []),
     ("Figure 02: compound search Sankey", "figures/02_soft_magnetic_search_sankey/make.py", []),
+    ("Figure 03: AM feedstock map (03a-03d, 03e ranking, 03f hybrids builds)", "figures/03_am_feedstock_map/make.py", []),
     ("Figure 04: polymer scores", "figures/04_polymer_scores/make.py", []),
-]
+    ("Figure 05: printability tree", "figures/05_printability_tree/make.py", []),]
 
 # Scripts deliberately not run, with the reason (printed every run as a reminder).
-SKIPPED = {
-    "figures/03_am_feedstock_map/make.py":
-        "script on disk is older than its images and would overwrite them (see figures/README.md)",
-}
+SKIPPED: dict[str, str] = {}
 
 # Where outputs land; files here modified during the run are listed at the end.
 WATCHED = [VAULT / "figures", VAULT / "notes" / "hardware" / "materials" / "unfilled material categories"]

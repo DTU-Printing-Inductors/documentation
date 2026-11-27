@@ -1,10 +1,10 @@
 ---
-Bonding to PA: 3
+Bonding to polymers: 3
 Conductivity: 3
 Deposition physics: 3
 Availability:
 Material availability: 5
-Selected material:
+Selected material: "[[Product - PriElex AG-1074]]"
 Sintering required: No
 Hardware readiness: 3
 ---

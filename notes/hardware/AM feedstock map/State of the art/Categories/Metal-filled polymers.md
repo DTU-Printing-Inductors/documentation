@@ -1,10 +1,10 @@
 ---
-Bonding to PA: 5
+Bonding to polymers: 5
 Conductivity: 1
 Material availability: 5
 Availability:
 Deposition physics: 4
-Selected material:
+Selected material: "[[Multi3D Electrifi Filament]]"
 Sintering required: No
 Hardware readiness: 5
 ---

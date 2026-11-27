@@ -1,9 +1,9 @@
 ---
-Bonding to PA: 3
+Bonding to polymers: 3
 Conductivity: 4
 Material availability: 5
 Deposition physics: 2
-Selected material:
+Selected material: "[[Lit - EGaIn]]"
 Sintering required: No
 Hardware readiness: 3
 ---

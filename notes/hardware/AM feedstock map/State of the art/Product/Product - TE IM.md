@@ -22,7 +22,7 @@ Thermal conductivity in-plane (W/m·K): n/a
 Thermal conductivity through-plane (W/m·K): n/a
 Thermal conductivity directional standard: n/a
 MOQ: n/a
-Price: n/a
+Price (DKK/kg): n/a
 Lead time: n/a
 Status: Validated
 Datasheet: n/a
@@ -33,6 +33,8 @@ Plots:
   - Zoom
 Commercial status: Commercial AM feedstock
 Plot label: TE IM
+Plot tag: "Moulding grade"
+Plot group: Not contacted yet
 Source note: n/a
 Requires sintering: false
 Printed: false

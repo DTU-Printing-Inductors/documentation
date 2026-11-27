@@ -10,7 +10,7 @@ Filler loading: n/a
 Size: n/a
 Permeability: "10"
 MOQ: n/a
-Price: n/a
+Price (DKK/kg): n/a
 Status: Identified
 Datasheet: n/a
 Lead time: n/a

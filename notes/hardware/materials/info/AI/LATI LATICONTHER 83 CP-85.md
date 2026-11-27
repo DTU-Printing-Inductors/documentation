@@ -22,7 +22,7 @@ Thermal conductivity in-plane (W/m·K): 2.1
 Thermal conductivity through-plane (W/m·K): 1.7
 Thermal conductivity directional standard: ASTM E 1461-92
 MOQ: n/a
-Price: n/a
+Price (DKK/kg): n/a
 Lead time: n/a
 Status: Identified
 Datasheet: "[[LATI_LATICONTHER_83_CP-85.pdf]]"

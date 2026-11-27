@@ -8,7 +8,9 @@ formulas:
   crystallinity_score: if(!note["Crystallinity (%)"].isEmpty(), if(number(note["Crystallinity (%)"]) <= 10, 5, if(number(note["Crystallinity (%)"]) <= 25, 4, if(number(note["Crystallinity (%)"]) <= 40, 3, if(number(note["Crystallinity (%)"]) <= 55, 2, 1)))))
   permeability_score: if(!note["Max permeability"].isEmpty(), if(number(note["Max permeability"]) >= 80, 5, if(number(note["Max permeability"]) >= 50, 4, if(number(note["Max permeability"]) >= 30, 3, if(number(note["Max permeability"]) >= 15, 2, 1)))))
   hdt_score: if(!note["HDT at 0.46 MPa (°C)"].isEmpty(), if(number(note["HDT at 0.46 MPa (°C)"]) >= 100, 5, if(number(note["HDT at 0.46 MPa (°C)"]) >= 80, 3, 1)))
-  total: if(formula.hdt_score, formula.crit.properties["W Heat deflection temperature"] * formula.hdt_score, 0) + if(formula.permeability_score, formula.crit.properties["W Permeability"] * formula.permeability_score, 0) + if(formula.temperature_score, formula.crit.properties["W Processing temperature"] * formula.temperature_score, 0) + if(formula.shrinkage_score, formula.crit.properties["W Shrinkage"] * formula.shrinkage_score, 0) + if(note["Fumes"], formula.crit.properties["W Fumes"] * note["Fumes"], 0) + if(formula.moisture_score, formula.crit.properties["W Moisture"] * formula.moisture_score, 0) + if(note["Printing evidence"], formula.crit.properties["W Printing evidence"] * note["Printing evidence"], 0) + if(note["Soft magnetic availability"], formula.crit.properties["W Soft magnetic availability"] * note["Soft magnetic availability"], 0) + if(formula.surface_energy_score, formula.crit.properties["W Surface energy"] * formula.surface_energy_score, 0) + if(formula.crystallinity_score, formula.crit.properties["W Crystallinity"] * formula.crystallinity_score, 0)
+  cte_score: if(!note["CTE (×10⁻⁵ /°C)"].isEmpty(), if(number(note["CTE (×10⁻⁵ /°C)"]) <= 6, 5, if(number(note["CTE (×10⁻⁵ /°C)"]) <= 9, 4, if(number(note["CTE (×10⁻⁵ /°C)"]) <= 12, 3, if(number(note["CTE (×10⁻⁵ /°C)"]) <= 15, 2, 1)))))
+  chamber_score: if(!note["Chamber"].isEmpty(), number(note["Chamber"]))
+  total: if(formula.cte_score, formula.crit.properties["C Warpage & adhesion"] * formula.crit.properties["W Thermal expansion"] * formula.cte_score, 0) + if(formula.crystallinity_score, formula.crit.properties["C Warpage & adhesion"] * formula.crit.properties["W Crystallinity"] * formula.crystallinity_score, 0) + if(formula.surface_energy_score, formula.crit.properties["C Warpage & adhesion"] * formula.crit.properties["W Surface energy"] * formula.surface_energy_score, 0) + if(formula.shrinkage_score, formula.crit.properties["C Warpage & adhesion"] * formula.crit.properties["W Shrinkage"] * formula.shrinkage_score, 0) + if(note["Printing evidence"], formula.crit.properties["C Adoption"] * formula.crit.properties["W Printing evidence"] * note["Printing evidence"], 0) + if(formula.temperature_score, formula.crit.properties["C Adoption"] * formula.crit.properties["W Processing temperature"] * formula.temperature_score, 0) + if(formula.chamber_score, formula.crit.properties["C Equipment"] * formula.crit.properties["W Chamber"] * formula.chamber_score, 0) + if(note["Fumes"], formula.crit.properties["C Equipment"] * formula.crit.properties["W Fumes"] * note["Fumes"], 0) + if(formula.moisture_score, formula.crit.properties["C Equipment"] * formula.crit.properties["W Moisture"] * formula.moisture_score, 0) + if(formula.permeability_score, formula.crit.properties["C Application"] * formula.crit.properties["W Permeability"] * formula.permeability_score, 0) + if(note["Soft magnetic availability"], formula.crit.properties["C Application"] * formula.crit.properties["W Soft magnetic availability"] * note["Soft magnetic availability"], 0) + if(formula.hdt_score, formula.crit.properties["C Application"] * formula.crit.properties["W Heat deflection temperature"] * formula.hdt_score, 0)
 properties:
   formula.total:
     displayName: Total Score
@@ -28,6 +30,10 @@ properties:
     displayName: Permeability
   formula.hdt_score:
     displayName: Heat deflection temperature
+  formula.cte_score:
+    displayName: Thermal expansion
+  formula.chamber_score:
+    displayName: Chamber
 views:
   - type: table
     name: Scores
@@ -44,8 +50,10 @@ views:
       - formula.temperature_score
       - formula.shrinkage_score
       - formula.crystallinity_score
+      - formula.cte_score
       - Fumes
       - formula.moisture_score
+      - formula.chamber_score
       - Printing evidence
       - formula.surface_energy_score
       - Soft magnetic availability
@@ -72,8 +80,13 @@ views:
       - formula.shrinkage_score
       - Crystallinity (%)
       - formula.crystallinity_score
+      - CTE (×10⁻⁵ /°C)
+      - formula.cte_score
       - Water absorption (%)
       - formula.moisture_score
+      - Chamber
+      - Mould temperature (°C)
+      - formula.chamber_score
       - Fumes
       - Printing evidence
       - Surface energy (mN/m)

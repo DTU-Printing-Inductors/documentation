@@ -9,8 +9,15 @@ Reads the entries listed by the first view of notes/hardware/AM feedstock map/AM
 Each entry picks its figure(s) with the `Plots` property (Overview / Zoom). Link-only entries
 (`Source note: "[[...]]"`) take their values from the linked material note.
 
+03c (state of the art by category) takes its rows from the group notes in State of the art/Categories/: each row
+holds the materials linked in the note's `## Material selection` table.
+
+03e_ranking_build/ (8 frames for slides) ranks the same categories with the scores on their notes and the
+`W <criterion>` weights of State-of-the-art evaluation criteria.md: empty frame, sintering categories removed,
+one criterion added per frame (highest weight first, 03d's row order), then sorted by total.
+
 Run from anywhere:   uv run figures/03_am_feedstock_map/make.py
-Writes 03a_feedstock_overview and 03b_feedstock_state_of_the_art (png|html) next to this script.
+Writes 03a_feedstock_overview, 03b_feedstock_state_of_the_art and 03c_feedstock_categories (png|html) next to this script.
 """
 from __future__ import annotations
 
@@ -32,7 +39,7 @@ BASE_FILE = VAULT / "notes" / "hardware" / "AM feedstock map" / "AM feedstock ma
 OUT_DIR = Path(__file__).resolve().parent
 OVERVIEW_NAME = "03a_feedstock_overview"
 ZOOM_NAME = "03b_feedstock_state_of_the_art"
-OVERVIEW_TITLE = "Overview of Commercial Material Extrusion feedstocks"
+OVERVIEW_TITLE = "Overview of conductive material extrusion feedstocks"
 ZOOM_TITLE = "Notable state-of-the-art Material Extrusion feedstocks"
 
 VOL_KEY = "Volume resistivity (Ω·m)"
@@ -48,12 +55,22 @@ ROW_ORDER = [
     "Carbon black",
     "Graphene / CNT",
     "Metal-polymer",
-    "Low-melt alloy hybrids (research)",
-    "Silver-filled (research)",
-    "Bound metal / MIM (sintered)",
+    "Metals",
     "Bulk metals (reference)",
 ]
 BAND_CATEGORY = "Bands"
+# Overview row for each state-of-the-art group (and the old bound-metal area). The overview splits the metal side by
+# what carries the current: metal particles held in a polymer, or metal with no polymer in the conducting path.
+# Entries of these groups are drawn in the overview whether or not their `Plots` lists Overview.
+OVERVIEW_ROW_OF = {
+    "Metal-filled polymers": "Metal-polymer",
+    "Low-melt alloy hybrids": "Metal-polymer",
+    "Cured inks and pastes": "Metal-polymer",
+    "Low-melt alloy filaments": "Metals",
+    "Liquid metals": "Metals",
+    "Sintered metals": "Metals",
+    "Bound metal / MIM (sintered)": "Metals",
+}
 
 # Overview: colour = row (fixed per row, never by rank). Dataviz reference palette in its validated order.
 PALETTE = ["#2a78d6", "#eb6834", "#1baf7a", "#e87ba4", "#4a3aa7", "#e34948"]
@@ -63,7 +80,7 @@ ROW_COLOURS = {
     "Carbon black": PALETTE[1],
     "Graphene / CNT": PALETTE[2],
     "Metal-polymer": PALETTE[0],
-    "Bound metal / MIM (sintered)": PALETTE[5],
+    "Metals": PALETTE[5],
     "Antistatic": PALETTE[3],  # same hue as ESD (static control), drawn lighter via ROW_ALPHA
 }
 ROW_ALPHA = {"Antistatic": 0.45}  # bar opacity per row; default 0.9
@@ -210,6 +227,11 @@ def collect():
             "source": src_name,
             "refs": as_list(fm.get("References")),
             "to_validate": str(fm.get("Status") or "").lower().startswith("to validate"),
+            "printed": fm.get("Printed"),          # True / False, None = not set
+            "context": bool(fm.get("Context only")),
+            "tag": str(fm.get("Plot tag") or "").strip(),  # short status note shown in 03f
+            "group": str(fm.get("Plot group") or "").strip(),  # 03f section heading (story order in FOCUS_SECTIONS)
+            "rel": rel,
         })
     return rows, skipped, unresolved, view_name
 
@@ -295,8 +317,11 @@ def group_labels(entries):
                 break
             common.append(parts[0])
         rest = [" ".join(w[len(common):]) for w in words]
-        base = " ".join(common) or members[0]["manufacturer"]
-        label = f"{base} {'/'.join(rest)}" if all(rest) and len(set(rest)) == len(rest) else f"{base} ({len(members)} grades)"
+        noun = "patents" if all(m["status"] == "Patent" for m in members) else "grades"
+        if common and all(rest) and len(set(rest)) == len(rest):
+            label = f"{' '.join(common)} {'/'.join(rest)}"
+        else:  # no shared first word (e.g. two MATE patents): manufacturer and count, not two full names
+            label = f"{' '.join(common) or members[0]['manufacturer']} ({len(members)} {noun})"
         xs = [label_x(m) for m in members]
         items.append({**members[0], "label": label, "lo": 10 ** (sum(map(math.log10, xs)) / len(xs)), "hi": None})
     return items
@@ -380,27 +405,27 @@ def save_png(fig, name):
 
 
 def overview_areas(entries):
-    """One general bar per row. A row with Range entries shows those ranges; a row with only products gets
-    one bar spanning its products (a single value gets ±SINGLE_HALF_DEC decades). No format or product detail."""
+    """One general bar per row. A row made only of Range (area) entries shows those ranges; any other row gets
+    one bar spanning its entries, range ends included (a single value gets ±SINGLE_HALF_DEC decades).
+    No format or product detail."""
     by_row = defaultdict(list)
     for e in entries:
         by_row[e["category"]].append(e)
     areas = []
     for cat, group in by_row.items():
-        ranges = [e for e in group if e["hi"]]
-        if ranges:
-            areas += [dict(e) for e in ranges]
+        if all(e["type"] == "Range" for e in group):
+            areas += [dict(e) for e in group]
             continue
         commercial = [e for e in group if e["status"].startswith("Commercial") or e["status"] == "Reference"]
         others = [e for e in group if e not in commercial]
-        # full span (incl. research / patents) drawn light underneath, commercial span drawn solid on top
-        for members, light in ((group, True), (commercial, False)) if others and commercial else ((group, False),):
-            vals = [e["lo"] for e in members]
+        # commercial span only; research and patents are shown in 03b/03c (a row with no commercial entry keeps them)
+        for members, light in (((commercial, False),) if commercial else ((group, False),)):
+            vals = [v for e in members for v in (e["lo"], e["hi"]) if v]
             lo, hi = min(vals), max(vals)
             if hi / lo < 10 ** (2 * SINGLE_HALF_DEC):
                 mid = gmean(lo, hi)
                 lo, hi = mid / 10 ** SINGLE_HALF_DEC, mid * 10 ** SINGLE_HALF_DEC
-            kind = "incl. research and patents" if light else ("commercial" if others else "all")
+            kind = "commercial" if commercial else "research and patents only"
             areas.append({**members[0], "note": f"{cat} ({kind}, {len(members)} entries)", "lo": lo, "hi": hi,
                           "label": cat, "basis": "volume", "raw": f"{min(vals):.3g}-{max(vals):.3g}", "light": light,
                           "value_basis": f"Span of the row's entries ({kind})",
@@ -427,7 +452,7 @@ def plot_overview_png(entries, bands):
     zlo, zhi = ZOOM_WINDOW
     ax.add_patch(Rectangle((zlo, -0.5), zhi - zlo, len(order), fill=False, linestyle="--", edgecolor=INK,
                            linewidth=1.0, zorder=3))
-    ax.text(gmean(zlo, zhi), len(order) - 0.5, "state-of-the-art", ha="center", va="bottom", fontsize=7.5, color=INK)
+    ax.text(gmean(zlo, zhi), -0.35, "state-of-the-art", ha="center", va="top", fontsize=8.5, color=INK, zorder=31)
 
     colour = lambda e: ROW_COLOURS.get(e["category"], GREY)
     h = OVERVIEW_BAR_H
@@ -457,13 +482,10 @@ def plot_overview_png(entries, bands):
         else:
             ax.text(lo / 10 ** ROW_LABEL_PAD_DEC, y, row, ha="left", va="center", fontsize=8.5, color="#333333", zorder=30)
 
-    handles = [Patch(facecolor=INK, alpha=0.9, label="Commercial range")]
-    if any(e.get("light") for e in entries):
-        handles.append(Patch(facecolor=INK, alpha=0.3, label="Extended by research and patents"))
-    if any(e["basis"] == "surface" for e in entries):
-        handles.append(Patch(facecolor="none", edgecolor=INK, hatch="////", label="Surface resistance (Ω), position indicative"))
-    ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.09), ncol=3, fontsize=7.5,
-              frameon=False)
+    if any(e["basis"] == "surface" for e in entries):  # only symbol that needs explaining; bars are commercial spans
+        ax.legend(handles=[Patch(facecolor="none", edgecolor=INK, hatch="////",
+                                 label="Surface resistance (Ω), position indicative")],
+                  loc="upper center", bbox_to_anchor=(0.5, -0.09), fontsize=7.5, frameon=False)
     fig.tight_layout()
     out = save_png(fig, OVERVIEW_NAME)
     plt.close(fig)
@@ -548,6 +570,8 @@ def plotly_fig(entries, bands, order, y_of, xmin, xmax, n_lanes, title, colour_o
     if mode == "overview":
         shapes.append(dict(type="rect", x0=ZOOM_WINDOW[0], x1=ZOOM_WINDOW[1], y0=-0.5, y1=len(order) - 0.5,
                            line=dict(color=INK, dash="dash", width=1)))
+        annotations.append(dict(x=math.log10(gmean(*ZOOM_WINDOW)), y=-0.5, yanchor="top", yshift=-4,
+                                text="state-of-the-art", showarrow=False, font=dict(size=11, color=INK)))
         for i in range(len(order) - 1):
             shapes.append(dict(type="line", xref="paper", x0=0, x1=1, y0=i + 0.5, y1=i + 0.5,
                                line=dict(color=INK, dash="dash", width=0.7), opacity=0.35))
@@ -641,6 +665,638 @@ def plot_html(entries, bands, mode):
     return save_html(fig, name)
 
 
+# ---------- state of the art by category (03c) ----------
+CATEGORY_DIR = VAULT / "notes" / "hardware" / "AM feedstock map" / "State of the art" / "Categories"
+CAT_NAME = "03c_feedstock_categories"
+CAT_TITLE = "Conductor options for 3D-printed windings by category and availability"
+# Groups take these colours in alphabetical order of their names, so a group keeps its colour when rows reorder.
+GROUP_PALETTE = ["#2a78d6", "#eb6834", "#1baf7a", "#e8a317", "#e87ba4", "#2e8b2e", "#4a3aa7", "#e34948"]
+AVAILABILITY = {  # Commercial status -> (legend label, matplotlib marker, plotly symbol)
+    "Commercial AM feedstock": ("Commercially available", "o", "circle"),
+    "Commercial molding-only": ("Commercially available", "o", "circle"),
+    "Research": ("Research (papers)", "s", "square"),
+    "Patent": ("Patents", "D", "diamond"),
+}
+OTHER_AVAIL = ("Other", "o", "circle")
+SELECTED_WORDS = re.compile(r"^\s*(selected|chosen)\b", re.I)  # fallback when `Selected material` is empty
+BAND_PAD_DEC = 0.2        # the row's faint band reaches this far past its outermost members, decades
+RING_D = POINT_D * 2.4    # selection ring diameter, pt
+LINK_RE = re.compile(r"\[\[([^\]|#]+)")
+
+
+def read_groups():
+    """[(group, [(link target, reasoning)], selected target or None)] for every Categories note with a
+    '## Material selection' table, in file-name order."""
+    groups = []
+    for path in sorted(CATEGORY_DIR.glob("*.md")):
+        text = path.read_text(encoding="utf-8", errors="replace")
+        m = re.search(r"^##\s*Material selection\s*$(.*?)(?=^#{1,2}\s|\Z)", text, re.M | re.S)
+        if not m:
+            continue
+        links = []
+        for line in m.group(1).splitlines():
+            if not line.strip().startswith("|"):
+                continue
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            hit = LINK_RE.search(cells[0])
+            if hit:
+                links.append((hit.group(1).strip().removesuffix(".md"), cells[1] if len(cells) > 1 else ""))
+        sel = LINK_RE.search(str(frontmatter(path).get("Selected material") or ""))
+        groups.append((path.stem, links, sel.group(1).strip().split("/")[-1] if sel else None))
+    return groups
+
+
+def category_entries(pool):
+    """One copy of a state-of-the-art entry per group that links it, with category = the group.
+    A link matches the entry of that name, or the entry whose `Source note` points at that material note.
+    Selected = the note's `Selected material`; if empty, a row whose reasoning starts with 'Selected'/'Chosen',
+    or the only member."""
+    pool = [r for r in pool if r["status"] != "Reference"]
+    out, used = [], set()
+    for name, links, sel in read_groups():
+        members = []
+        for target, why in links:
+            t = target.split("/")[-1]
+            e = next((r for r in pool if r["note"] == t), None) or next((r for r in pool if r["source"] == t), None)
+            if e is None:
+                warnings.append(f"03c: '{name}' links [[{target}]], which matches no state-of-the-art entry")
+                continue
+            chosen = sel in (t, e["note"], e["source"]) if sel else bool(SELECTED_WORDS.match(why))
+            members.append({**e, "category": name, "selected": chosen})
+            used.add(e["note"])
+        if not members:
+            warnings.append(f"03c: '{name}' has no plottable members")
+            continue
+        if sel is None and len(members) == 1:
+            members[0]["selected"] = True
+        out += members
+    for r in pool:
+        if r["note"] not in used:
+            warnings.append(f"03c: state-of-the-art entry in no group: {r['note']}")
+        if r["printed"] is None:
+            warnings.append(f"03c: no `Printed` property, drawn as not printed: {r['note']}")
+    return out
+
+
+def category_layout(entries):
+    """Rows sorted by median conductivity (lowest on top); colours by alphabetical group name."""
+    by = defaultdict(list)
+    for e in entries:
+        by[e["category"]].append(e)
+
+    def median_log_rho(group):
+        xs = sorted(math.log10(label_x(e)) for e in (g for g in group if not g["context"]) or group)
+        n = len(xs)
+        return xs[n // 2] if n % 2 else (xs[n // 2 - 1] + xs[n // 2]) / 2
+
+    order = sorted(by, key=lambda g: -median_log_rho(by[g]))
+    colours = {g: GROUP_PALETTE[i % len(GROUP_PALETTE)] for i, g in enumerate(sorted(by))}
+    return {g: i for i, g in enumerate(order)}, order, colours
+
+
+def row_span(entries, group):
+    cand = [e for e in entries if e["category"] == group and not e["context"]]
+    if not cand:
+        return None
+    return min(e["lo"] for e in cand) / 10 ** BAND_PAD_DEC, max(e["hi"] or e["lo"] for e in cand) * 10 ** BAND_PAD_DEC
+
+
+def category_labels(entries, y_of, xmin, xmax):
+    """Selected entries keep their own (bold) label; the rest share one label per manufacturer and row."""
+    items = [dict(e) for e in entries if e["selected"]] + group_labels([e for e in entries if not e["selected"]])
+    place_labels(items, lambda e: y_of[e["category"]], xmin, xmax)
+    return items
+
+
+def plot_categories_png(entries, refs):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+
+    y_of, order, colours = category_layout(entries)
+    xmin, xmax = 10 ** (math.log10(ZOOM_WINDOW[0]) - 0.3), 10 ** (math.log10(ZOOM_WINDOW[1]) + 0.3)
+    fig, ax = plt.subplots(figsize=(11, 1.15 * len(order) + 2.8), dpi=200)
+    setup_axes(ax, xmin, xmax, order, 0, CAT_TITLE, top_axis="iacs", xlabel="Electrical conductivity σ (S/m)")
+    ax.set_ylim(len(order) - 0.4, -0.8)
+
+    for r in sorted(refs, key=lambda r: -r["lo"]):
+        main = r["label"].lower() in REF_EMPHASIS
+        ax.axvline(r["lo"], color=INK, linestyle="--", linewidth=1.1 if main else 0.7, alpha=0.8 if main else 0.4, zorder=1)
+        ax.text(r["lo"], -0.75, f"{r['label']} ", rotation=90, ha="right", va="top", fontsize=7, color=INK,
+                alpha=1 if main else 0.65)
+
+    for g, y in y_of.items():
+        span = row_span(entries, g)
+        if span:
+            ax.plot(span, [y, y], color=colours[g], linewidth=24, alpha=0.13, solid_capstyle="round", zorder=2)
+
+    colour_of = lambda e: GREY if e["context"] else colours[e["category"]]
+    for e in entries:
+        y, c, printed = y_of[e["category"]], colour_of(e), bool(e["printed"])
+        x = label_x(e)
+        if e["hi"]:
+            ax.plot([e["lo"], e["hi"]], [y, y], color=c, linewidth=1.4, linestyle="-" if printed else "--", zorder=8)
+            for end in (e["lo"], e["hi"]):
+                ax.plot([end, end], [y - 0.08, y + 0.08], color=c, linewidth=1.4, zorder=8)
+        marker = AVAILABILITY.get(e["status"], OTHER_AVAIL)[1]
+        ax.scatter([x], [y], s=POINT_D ** 2, marker=marker, facecolors=c if printed else "white",
+                   edgecolors="white" if printed else c, linewidths=0.8 if printed else 1.6, zorder=20)
+        if e["selected"]:
+            ax.scatter([x], [y], s=RING_D ** 2, marker="o", facecolors="none", edgecolors=INK, linewidths=1.3, zorder=19)
+
+    for it in category_labels(entries, y_of, xmin, xmax):
+        s = it.get("label_dy", 1)
+        x, y = label_x(it), y_of[it["category"]]
+        dy = LABEL_STEP * s + (-3 if s < 0 else 0) + (4 if it["selected"] else 0) * (1 if s > 0 else -1)
+        ax.annotate(it["label"], (x, y), xytext=(0, dy), textcoords="offset points", ha="center",
+                    va="bottom" if s > 0 else "top", fontsize=7, color="#333333", zorder=30,
+                    fontweight="bold" if it["selected"] else "normal",
+                    arrowprops=dict(arrowstyle="-", color=INK, lw=0.6, alpha=0.6, shrinkA=0, shrinkB=5)
+                    if abs(s) >= 2 else None)
+
+    present = {AVAILABILITY.get(e["status"], OTHER_AVAIL) for e in entries}
+    handles = [Line2D([], [], marker=m, linestyle="", markersize=POINT_D, markerfacecolor=GREY, markeredgecolor="white",
+                      label=lab) for lab, m, _ in dict.fromkeys(AVAILABILITY.values()) if (lab, m, _) in present]
+    handles += [
+        Line2D([], [], marker="o", linestyle="", markersize=POINT_D, markerfacecolor=INK, markeredgecolor="white",
+               label="Filled = printed (paper or product)"),
+        Line2D([], [], marker="o", linestyle="", markersize=POINT_D, markerfacecolor="white", markeredgecolor=INK,
+               markeredgewidth=1.6, label="Hollow = not printed yet (molded or patent only)"),
+        Line2D([], [], marker="o", linestyle="", markersize=RING_D * 0.75, markerfacecolor="none", markeredgecolor=INK,
+               markeredgewidth=1.3, label="Ring, bold label = selected material"),
+    ]
+    if any(e["hi"] for e in entries):
+        handles.append(Line2D([0, 1], [0, 0], color=INK, linewidth=1.4, label="Whisker = range (dashed: not printed)"))
+    if refs:
+        handles.append(Line2D([0, 1], [0, 0], color=INK, linestyle="--", linewidth=1.1, label="Bulk metal"))
+    ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.1), ncol=3, fontsize=7.5, frameon=False)
+    fig.tight_layout()
+    out = save_png(fig, CAT_NAME)
+    plt.close(fig)
+    return out
+
+
+HOVER_CAT = ("<b>%{customdata[0]}</b><br>%{customdata[1]}<br>Group: %{customdata[9]}<br>Manufacturer: %{customdata[2]}"
+             "<br>ρ: %{customdata[3]}<br>Basis: %{customdata[4]}<br>Status: %{customdata[5]}<br>Printed: %{customdata[10]}"
+             "<br>Format: %{customdata[6]}<br>Source note: %{customdata[7]}<br>Refs: %{customdata[8]}<extra></extra>")
+
+
+def plot_categories_html(entries, refs):
+    import plotly.graph_objects as go
+
+    y_of, order, colours = category_layout(entries)
+    xmin, xmax = 10 ** (math.log10(ZOOM_WINDOW[0]) - 0.3), 10 ** (math.log10(ZOOM_WINDOW[1]) + 0.3)
+    fig = go.Figure()
+    for g, y in y_of.items():
+        span = row_span(entries, g)
+        if span:
+            fig.add_trace(go.Scatter(x=list(span), y=[y, y], mode="lines", line=dict(color=colours[g], width=30),
+                                     opacity=0.15, hoverinfo="skip", showlegend=False))
+    colour_of = lambda e: GREY if e["context"] else colours[e["category"]]
+    for e in entries:
+        y, c, printed = y_of[e["category"]], colour_of(e), bool(e["printed"])
+        if e["hi"]:
+            fig.add_trace(go.Scatter(x=[e["lo"], e["hi"]], y=[y, y], mode="lines", hoverinfo="skip", showlegend=False,
+                                     line=dict(color=c, width=1.5, dash="solid" if printed else "dash")))
+        if e["selected"]:
+            fig.add_trace(go.Scatter(x=[label_x(e)], y=[y], mode="markers", hoverinfo="skip", showlegend=False,
+                                     marker=dict(size=22, symbol="circle-open", color=INK, line=dict(width=1.5))))
+        sym = AVAILABILITY.get(e["status"], OTHER_AVAIL)[2] + ("" if printed else "-open")
+        fig.add_trace(go.Scatter(x=[label_x(e)], y=[y], mode="markers", showlegend=False, hovertemplate=HOVER_CAT,
+                                 customdata=[custom(e) + [e["category"], "yes" if printed else "no"]],
+                                 marker=dict(size=POINT_PX, color=c, symbol=sym, line=dict(width=0 if printed else 2, color=c))))
+    for it in category_labels(entries, y_of, xmin, xmax):
+        text = f"<b>{it['label']}</b>" if it["selected"] else it["label"]
+        fig.add_annotation(x=math.log10(label_x(it)), y=y_of[it["category"]], text=text, showarrow=False,
+                           yshift=14 * it.get("label_dy", 1) + (5 if it["selected"] else 0) * (1 if it.get("label_dy", 1) > 0 else -1),
+                           font=dict(size=10, color="#333333"))
+    for r in refs:
+        main = r["label"].lower() in REF_EMPHASIS
+        fig.add_vline(x=r["lo"], line=dict(color=INK, dash="dash", width=1.5 if main else 1), opacity=0.8 if main else 0.4,
+                      annotation_text=r["label"], annotation_position="top")
+    decades = range(math.ceil(math.log10(xmin)), math.floor(math.log10(xmax)) + 1)
+    fig.update_layout(
+        title=dict(text=CAT_TITLE, x=0.5, xanchor="center", font=dict(size=TITLE_SIZE + 5)), template="plotly_white",
+        height=80 * len(order) + 220, margin=dict(l=200, r=40, t=90, b=60),
+        xaxis=dict(type="log", range=[math.log10(xmax), math.log10(xmin)], title="Electrical conductivity σ (S/m)",
+                   tickvals=[10 ** d for d in decades], ticktext=[f"10<sup>{-d}</sup>" for d in decades]),
+        yaxis=dict(tickvals=list(range(len(order))), ticktext=order, range=[len(order) - 0.5, -0.8], showgrid=False),
+    )
+    return save_html(fig, CAT_NAME)
+
+
+# ---------- Conductive material extrusion feedstock state-of-the-art (03d) ----------
+SEL_NAME = "03d_feedstock_selected"
+SEL_TITLE = "Conductive material extrusion feedstock state-of-the-art"
+SEL_BAR_H = 0.5   # bar height in row units; the chosen material's name sits in the row space above the bar
+
+
+def selected_rows(entries):
+    """Per group: (span lo, span hi, chosen entry). Span = all the group's entries (commercial, research and patents,
+    as 3c's band; `Context only` left out), range ends included; a single value gets ±SINGLE_HALF_DEC decades."""
+    out = {}
+    for g in {e["category"] for e in entries}:
+        group = [e for e in entries if e["category"] == g and not e["context"]]
+        vals = [v for e in group for v in (e["lo"], e["hi"]) if v]
+        lo, hi = min(vals), max(vals)
+        if hi / lo < 10 ** (2 * SINGLE_HALF_DEC):
+            mid = gmean(lo, hi)
+            lo, hi = mid / 10 ** SINGLE_HALF_DEC, mid * 10 ** SINGLE_HALF_DEC
+        chosen = next((e for e in entries if e["category"] == g and e["selected"]), None)
+        if chosen is None:
+            warnings.append(f"03d: '{g}' has no selected material (set `Selected material` in its group note)")
+        out[g] = (lo, hi, chosen)
+    return out
+
+
+SEL_BUILD_DIR = OUT_DIR / "03d_build"   # 03d drawn one category at a time, for stepping through on slides
+
+
+def slug(s):
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+def plot_selected_png(entries, refs, show=None, out_dir=OUT_DIR, name=SEL_NAME):
+    """show = number of categories drawn, top row first (lowest conductivity); the frame (axes, rows, dividers,
+    reference lines) is always the full figure, so the build-up images line up exactly."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import Rectangle
+
+    y_of, order, colours = category_layout(entries)
+    rows = selected_rows(entries)
+    xmin, xmax = 10 ** (math.log10(ZOOM_WINDOW[0]) - 0.3), 10 ** (math.log10(ZOOM_WINDOW[1]) + 0.3)
+    fig, ax = plt.subplots(figsize=(11, 0.75 * len(order) + 2.4), dpi=200)
+    setup_axes(ax, xmin, xmax, order, 0, SEL_TITLE, top_axis="iacs", xlabel="Electrical conductivity σ (S/m)")
+    ax.set_yticks([])
+
+    for r in sorted(refs, key=lambda r: -r["lo"]):
+        main = r["label"].lower() in REF_EMPHASIS
+        ax.axvline(r["lo"], color=INK, linestyle="--", linewidth=1.1 if main else 0.7, alpha=0.8 if main else 0.4, zorder=1)
+        ax.text(r["lo"], -0.55, f"{r['label']} ", rotation=90, ha="right", va="top", fontsize=7, color=INK,
+                alpha=1 if main else 0.65)
+    for i in range(len(order) - 1):
+        ax.axhline(i + 0.5, color=INK, linestyle="--", linewidth=0.7, alpha=0.35, zorder=2)
+
+    per_decade_pt = AXES_PT / (math.log10(xmax) - math.log10(xmin))
+    for g, y in y_of.items():
+        if show is not None and y >= show:
+            continue
+        lo, hi, chosen = rows[g]
+        ax.add_patch(Rectangle((lo, y - SEL_BAR_H / 2), hi - lo, SEL_BAR_H, facecolor=colours[g], edgecolor="none",
+                               alpha=0.9, zorder=5))
+        need = len(g) * ROW_LABEL_CHAR_PT / per_decade_pt + 2 * ROW_LABEL_PAD_DEC
+        if math.log10(xmax) - math.log10(hi) >= need:  # reversed axis: room on the left (higher ρ)
+            ax.text(hi * 10 ** ROW_LABEL_PAD_DEC, y, g, ha="right", va="center", fontsize=8.5, color="#333333", zorder=30)
+        else:
+            ax.text(lo / 10 ** ROW_LABEL_PAD_DEC, y, g, ha="left", va="center", fontsize=8.5, color="#333333", zorder=30)
+        if chosen:
+            x = label_x(chosen)
+            ax.scatter([x], [y], s=(POINT_D * 1.3) ** 2, marker="o", facecolors="white", edgecolors=INK,
+                       linewidths=1.4, zorder=20)
+            ax.text(x, y - SEL_BAR_H / 2 - 0.04, chosen["label"], ha="center", va="bottom", fontsize=8,
+                    fontweight="bold", color="#333333", zorder=30)
+    # fixed margins instead of tight_layout, so every build-up frame has the same plot area
+    fig.subplots_adjust(left=0.03, right=0.98, top=0.80, bottom=0.12)
+    out = vp.save_matplotlib(fig, out_dir, name, bbox_inches=None)[0]
+    plt.close(fig)
+    return out
+
+
+def plot_selected_build(entries, refs):
+    """03d_build/03d_<n>_<category>.png: the first n categories, n = 1 .. all, in 03d's row order."""
+    _, order, _ = category_layout(entries)
+    return [plot_selected_png(entries, refs, show=n, out_dir=SEL_BUILD_DIR, name=f"03d_{n}_{slug(order[n - 1])}")
+            for n in range(1, len(order) + 1)]
+
+
+def plot_selected_html(entries, refs):
+    import plotly.graph_objects as go
+
+    y_of, order, colours = category_layout(entries)
+    rows = selected_rows(entries)
+    xmin, xmax = 10 ** (math.log10(ZOOM_WINDOW[0]) - 0.3), 10 ** (math.log10(ZOOM_WINDOW[1]) + 0.3)
+    fig = go.Figure()
+    shapes = [dict(type="line", xref="paper", x0=0, x1=1, y0=i + 0.5, y1=i + 0.5,
+                   line=dict(color=INK, dash="dash", width=0.7), opacity=0.35) for i in range(len(order) - 1)]
+    annotations = []
+    for g, y in y_of.items():
+        lo, hi, chosen = rows[g]
+        shapes.append(dict(type="rect", x0=lo, x1=hi, y0=y - SEL_BAR_H / 2, y1=y + SEL_BAR_H / 2, fillcolor=colours[g],
+                           opacity=0.9, line=dict(width=0)))
+        left = math.log10(xmax) - math.log10(hi) > 2
+        annotations.append(dict(x=math.log10(hi) + ROW_LABEL_PAD_DEC if left else math.log10(lo) - ROW_LABEL_PAD_DEC, y=y,
+                                text=g, showarrow=False, xanchor="right" if left else "left",
+                                font=dict(size=11, color="#333333")))
+        if chosen:
+            fig.add_trace(go.Scatter(x=[label_x(chosen)], y=[y], mode="markers", showlegend=False, hovertemplate=HOVER_CAT,
+                                     customdata=[custom(chosen) + [g, "yes" if chosen["printed"] else "no"]],
+                                     marker=dict(size=13, color="white", line=dict(color=INK, width=1.5))))
+            annotations.append(dict(x=math.log10(label_x(chosen)), y=y - SEL_BAR_H / 2, yanchor="bottom",
+                                    text=f"<b>{chosen['label']}</b>", showarrow=False, font=dict(size=11, color="#333333")))
+    for r in refs:
+        main = r["label"].lower() in REF_EMPHASIS
+        fig.add_vline(x=r["lo"], line=dict(color=INK, dash="dash", width=1.5 if main else 1), opacity=0.8 if main else 0.4,
+                      annotation_text=r["label"], annotation_position="top")
+    decades = range(math.ceil(math.log10(xmin)), math.floor(math.log10(xmax)) + 1)
+    fig.update_layout(
+        title=dict(text=SEL_TITLE, x=0.5, xanchor="center", font=dict(size=TITLE_SIZE + 5)), template="plotly_white",
+        shapes=shapes, annotations=annotations, height=70 * len(order) + 220, margin=dict(l=40, r=40, t=90, b=60),
+        xaxis=dict(type="log", range=[math.log10(xmax), math.log10(xmin)], title="Electrical conductivity σ (S/m)",
+                   tickvals=[10 ** d for d in decades], ticktext=[f"10<sup>{-d}</sup>" for d in decades]),
+        yaxis=dict(tickvals=[], range=[len(order) - 0.5, -0.6], showgrid=False),
+    )
+    return save_html(fig, SEL_NAME)
+
+
+# ---------- state-of-the-art ranking, built up one criterion at a time (03e) ----------
+RANK_BUILD_DIR = OUT_DIR / "03e_ranking_build"
+RANK_TITLE = "Ranking of the conductor categories"
+CRITERIA_NOTE = VAULT / "notes" / "hardware" / "AM feedstock map" / "State of the art" / "State-of-the-art evaluation criteria.md"
+SINTER_PROP = "Sintering required"   # frame 2 shows the answer per category; "Yes" rows are removed from frame 3
+SINTER_YES = "#d03b3b"               # colour of a "Yes" in frame 2 (the reason the row drops out)
+SURFACE, MUTED, GRID = "#fcfcfb", "#898781", "#e1e0d9"
+
+
+def ranking_criteria():
+    """[(criterion, weight)] from the criteria note's `W <name>` properties, highest weight first
+    (equal weights keep the note's order). Weight 0 or empty is left out, as in the base."""
+    fm = frontmatter(CRITERIA_NOTE)
+    crit = [(k[2:], parse_value(v)) for k, v in fm.items() if isinstance(k, str) and k.startswith("W ")
+            and parse_value(v)]
+    return sorted(crit, key=lambda c: -c[1])
+
+
+def check_matrix_base(criteria):
+    """Warn when the matrix base's total counts other criteria than the criteria note weights (the base
+    formula is written by hand, so a criterion added to the note must also be added there)."""
+    try:
+        base = yaml.safe_load(MATRIX_BASE.read_text(encoding="utf-8")) or {}
+    except OSError:
+        warnings.append(f"03e: {MATRIX_BASE.name} not found, base total not checked")
+        return
+    total = str((base.get("formulas") or {}).get("total", ""))
+    in_base = set(re.findall(r'"W ([^"]+)"', total))
+    in_note = {c for c, _ in criteria}
+    for c in sorted(in_note - in_base):
+        warnings.append(f"03e: '{c}' has a weight in the criteria note but is not in the total of {MATRIX_BASE.name}")
+    for c in sorted(in_base - in_note):
+        warnings.append(f"03e: {MATRIX_BASE.name} counts '{c}', which has no (non-zero) weight in the criteria note")
+
+
+MATRIX_BASE = CRITERIA_NOTE.parent / "State-of-the-art category evaluation matrix.base"
+# one fill pattern per criterion, in introduction order; more criteria than patterns repeat (with a warning)
+CRITERION_HATCHES = ["..", "//", "xx", "--", "oo", "\\\\", "++", "||", "**", "OO"]
+HATCH_INK = (0, 0, 0, 0.45)       # pattern lines, readable on every category colour
+HATCH_LEGEND_FILL = "#c9c7c0"     # legend swatches: neutral grey, so the pattern is what identifies a criterion
+
+
+def plot_ranking_png(rows, criteria, shown, slots, name, cat_colours, removed=(), highlight=True, out_dir=None,
+                     show_total=False, sinter_answers=None):
+    """rows: [(category, {criterion: score or None})] in drawing order, top first; slots = number of row
+    positions in the frame (the same in every frame, so the bars stay put). shown = how many criteria
+    are stacked. removed: categories whose row is left empty. Bars are in the category's 03d colour;
+    each criterion has its own fill pattern. With highlight, the newest criterion is bold in the legend and
+    its band score is written after each bar in grey as "+score × weight" ("× 1" left out); show_total writes each
+    bar's total there instead, in bold. sinter_answers {category: "Yes"/"No"/None}: writes the answer to
+    "Requires sintering?" on each row instead of bars."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import Patch
+
+    max_total = sum(w * 5 for _, w in criteria)
+    plt.rcParams["hatch.linewidth"] = 1.1
+    fig, ax = plt.subplots(figsize=(11, 0.62 * slots + 2.2), dpi=200)
+    fig.patch.set_facecolor(SURFACE); ax.set_facecolor(SURFACE)
+    if sinter_answers is not None:
+        ax.text(max_total * 0.02, -0.55, "Requires sintering?", ha="left", va="bottom", fontsize=10.5,
+                fontweight="bold", color=INK)
+    labels = []
+    for y, (cat, sc) in enumerate(rows):
+        labels.append("" if cat in removed else cat)
+        if cat in removed:
+            continue
+        if sinter_answers is not None:
+            ans = sinter_answers.get(cat)
+            ax.text(max_total * 0.02, y, ans or "not set", ha="left", va="center", fontsize=12,
+                    fontweight="bold" if ans == "Yes" else "normal",
+                    color=SINTER_YES if ans == "Yes" else (INK if ans else MUTED))
+        left, missing = 0.0, 0
+        for k, (c, w) in enumerate(criteria[:shown]):
+            s = sc.get(c)
+            if s is None:
+                missing += 1
+                continue
+            ax.barh(y, w * s, left=left, height=0.62, color=cat_colours.get(cat, GREY), edgecolor=HATCH_INK,
+                    linewidth=0, hatch=CRITERION_HATCHES[k % len(CRITERION_HATCHES)])
+            ax.barh(y, w * s, left=left, height=0.62, facecolor="none", edgecolor=SURFACE, linewidth=1.6)
+            left += w * s
+        added = None
+        if highlight and shown:  # the criterion just introduced: the points it added, outside the bar
+            c, w = criteria[shown - 1]
+            if sc.get(c) is not None:  # the band score large, then the weight small when it isn't 1
+                added = (f"+{sc[c]:g}", f"× {w:g}" if w != 1 else None)
+        end = None
+        if show_total:
+            end = ax.text(left + max_total * 0.01, y, f"{left:.2f}".rstrip("0").rstrip("."), va="center",
+                          fontsize=10, fontweight="bold", color=INK)
+        elif added:
+            end = ax.text(left + max_total * 0.01, y, added[0], va="center", fontsize=11, color=MUTED)
+            if added[1]:
+                end = ax.annotate(added[1], xy=(1, 0.5), xycoords=end, xytext=(3, 0), textcoords="offset points",
+                                  va="center", fontsize=7.5, color=MUTED)
+        if missing:  # never silent about a score that isn't on the note
+            ax.annotate(f"({missing} missing)", xy=(1, 0.5) if end else (left, y), xycoords=end or "data",
+                        xytext=(6, 0), textcoords="offset points", va="center", fontsize=7.5, color=MUTED)
+    ax.set_yticks(range(len(rows))); ax.set_yticklabels(labels, fontsize=10, color=INK)
+    ax.set_ylim(slots - 0.5, -0.6)
+    ax.set_xlim(0, max_total * 1.08)
+    ax.axvline(max_total, color=MUTED, lw=0.9, ls=(0, (3, 3)))
+    ax.annotate(f"max {max_total:g}", xy=(max_total, 1.0), xycoords=("data", "axes fraction"), xytext=(0, 3),
+                textcoords="offset points", ha="center", va="bottom", fontsize=7.5, color=MUTED)
+    ax.set_xlabel("Weighted score  (criterion weight × score, summed)", fontsize=8.5, color=MUTED, labelpad=6)
+    ax.tick_params(axis="x", colors=MUTED, labelsize=8, length=0); ax.tick_params(axis="y", length=0, pad=6)
+    ax.grid(axis="x", color=GRID, lw=0.6); ax.set_axisbelow(True)
+    for s in ax.spines.values():
+        s.set_visible(False)
+    handles = [Patch(facecolor=HATCH_LEGEND_FILL, edgecolor=HATCH_INK, linewidth=0,
+                     hatch=CRITERION_HATCHES[k % len(CRITERION_HATCHES)], label=f"{c}  (×{w:g})")
+               for k, (c, w) in enumerate(criteria[:shown])]
+    if handles:
+        leg = ax.legend(handles=handles, loc="upper left", bbox_to_anchor=(1.01, 1.0), fontsize=8.5,
+                        frameon=False, title="Criteria (weight)", title_fontsize=9, alignment="left",
+                        handlelength=4.5, handleheight=2.6, labelspacing=1.1)
+        if highlight:
+            leg.get_texts()[-1].set_fontweight("bold")  # the criterion just introduced
+    ax.set_title(RANK_TITLE, fontsize=TITLE_SIZE, pad=22, fontweight="bold")
+    # fixed margins (legend space reserved from frame 1), so every frame has the same plot area
+    fig.subplots_adjust(left=0.19, right=0.74, top=0.84, bottom=0.14)
+    out = vp.save_matplotlib(fig, out_dir or RANK_BUILD_DIR, name, bbox_inches=None, facecolor=SURFACE)[0]
+    plt.close(fig)
+    return out
+
+
+def plot_ranking_build(entries):
+    """03e_ranking_build/: 1 all categories, empty; 2 each category's answer to "Requires sintering?";
+    3 sintering categories removed; then one criterion added per frame (highest weight first) in 03d's row
+    order; last frame sorted by total."""
+    _, order, colours = category_layout(entries)   # same row order and category colours as 03d
+    criteria = ranking_criteria()
+    check_matrix_base(criteria)
+    if len(criteria) > len(CRITERION_HATCHES):
+        warnings.append(f"03e: {len(criteria)} criteria but only {len(CRITERION_HATCHES)} fill patterns; patterns repeat")
+    # frame names follow the criteria, so clear the old frames first (a renamed or removed criterion
+    # would otherwise leave its frame behind)
+    for old in RANK_BUILD_DIR.glob("03e_*.png"):
+        old.unlink()
+    rows, sinter, answers = [], set(), {}
+    for cat in order:
+        fm = frontmatter(CATEGORY_DIR / f"{cat}.md")
+        sc = {c: parse_value(fm.get(c)) for c, _ in criteria}
+        raw = str(fm.get(SINTER_PROP) if fm.get(SINTER_PROP) is not None else "").strip().lower()
+        answers[cat] = "Yes" if raw in ("yes", "true") else "No" if raw in ("no", "false") else None
+        if answers[cat] is None:
+            warnings.append(f"03e: '{cat}' has no '{SINTER_PROP}' (Yes/No); shown as 'not set' and kept in")
+        if answers[cat] == "Yes":
+            sinter.add(cat)
+        rows.append((cat, sc))
+    for cat, sc in rows:
+        if cat not in sinter:
+            for c, s in sc.items():
+                if s is None:
+                    warnings.append(f"03e: '{cat}' has no '{c}' score (counted as 0)")
+    slots = len(rows)
+    outs = [plot_ranking_png(rows, criteria, 0, slots, "03e_1_all_categories", colours),
+            plot_ranking_png(rows, criteria, 0, slots, "03e_2_requires_sintering", colours, sinter_answers=answers),
+            plot_ranking_png(rows, criteria, 0, slots, "03e_3_no_sintering", colours, removed=sinter)]
+    for k, (c, _) in enumerate(criteria, start=1):
+        outs.append(plot_ranking_png(rows, criteria, k, slots, f"03e_{k + 3}_{slug(c)}", colours,
+                                     removed=sinter))
+    kept = [r for r in rows if r[0] not in sinter]
+    total = lambda sc: sum(w * (sc.get(c) or 0) for c, w in criteria)
+    ranked = sorted(kept, key=lambda r: -round(total(r[1]), 6))  # stable: ties keep the 03d order
+    outs.append(plot_ranking_png(ranked, criteria, len(criteria), slots, f"03e_{len(criteria) + 4}_sorted",
+                                 colours, highlight=False, show_total=True))
+    print("Ranking (03e): " + ", ".join(f"{c} {total(sc):g}" for c, sc in ranked)
+          + (f"   removed for sintering: {', '.join(sorted(sinter))}" if sinter else ""))
+    return outs
+
+
+# ---------- one category's entries, introduced one at a time (03f) ----------
+FOCUS_GROUP = "Low-melt alloy hybrids"   # the 03c category this build-up is about
+FOCUS_BUILD_DIR = OUT_DIR / "03f_hybrids_build"
+FOCUS_TITLE = "Low-melt alloy hybrids found in the survey"
+# Section order (top first) for the notes' `Plot group` property; entries without a group are left out,
+# a group not listed here is warned about. Within a section: most conductive first.
+FOCUS_SECTIONS = ["Not commercialised", "Commercialised, now discontinued", "Inquiry pending", "Not contacted yet"]
+TAG_PROP = "Plot tag"   # short grey note after an entry's name (contact status, discontinued, ...)
+
+
+def plot_focus_png(items, sections, show, xmin, xmax, refs, colour, name):
+    """items: [(section, entry)] in row order; show = how many are drawn (the rest keep their row empty, so
+    every frame lines up). Rows grouped under section headings; dot at the conductivity, shape = availability,
+    filled = printed."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+    from matplotlib.transforms import blended_transform_factory
+
+    # y positions: one row per entry, a heading row before each section
+    ys, heads, y = [], [], 0.0
+    for sec in sections:
+        members = [i for i, (s, _) in enumerate(items) if s == sec]
+        if not members:
+            continue
+        heads.append((sec, y)); y += 0.8
+        for _ in members:
+            ys.append(y); y += 1.0
+        y += 0.3
+    n_y = y
+    fig, ax = plt.subplots(figsize=(11, 0.42 * n_y + 2.4), dpi=200)
+    setup_axes(ax, xmin, xmax, [], 0, FOCUS_TITLE, top_axis="iacs", xlabel="Electrical conductivity σ (S/m)")
+    ax.set_ylim(n_y - 0.3, -0.6)
+    ax.set_yticks([])
+    for r in sorted(refs, key=lambda r: -r["lo"]):
+        main = r["label"].lower() in REF_EMPHASIS
+        ax.axvline(r["lo"], color=INK, linestyle="--", linewidth=1.1 if main else 0.7, alpha=0.8 if main else 0.4, zorder=1)
+        ax.text(r["lo"], -0.55, f"{r['label']} ", rotation=90, ha="right", va="top", fontsize=7, color=INK,
+                alpha=1 if main else 0.65)
+    left = 0.25
+    for sec, hy in heads:  # headings start at the figure's left edge, entry names are right-aligned to the axis
+        ax.text(0.015, hy, sec, transform=blended_transform_factory(fig.transFigure, ax.transData), ha="left",
+                va="center", fontsize=9.5, fontweight="bold", color=INK)
+        ax.axhline(hy + 0.35, color=GRID, lw=0.8, zorder=0)
+    for i, ((sec, e), yy) in enumerate(zip(items, ys)):
+        if i >= show:
+            continue
+        printed = bool(e["printed"])
+        x = label_x(e)
+        if e["hi"]:
+            ax.plot([e["lo"], e["hi"]], [yy, yy], color=colour, linewidth=1.4, linestyle="-" if printed else "--", zorder=8)
+        marker = AVAILABILITY.get(e["status"], OTHER_AVAIL)[1]
+        ax.plot([xmax, x], [yy, yy], color=colour, alpha=0.35, linewidth=1.2, zorder=3)  # lollipop stem
+        ax.scatter([x], [yy], s=(POINT_D * 1.3) ** 2, marker=marker, facecolors=colour if printed else "white",
+                   edgecolors="white" if printed else colour, linewidths=0.8 if printed else 1.8, zorder=20)
+        ax.text(-0.01, yy, e["label"], transform=ax.get_yaxis_transform(), ha="right", va="center",
+                fontsize=9.5, color="#333333")
+        if e["tag"]:
+            # tag right of the dot; if it would run past the axis, put it left of the dot (over the stem)
+            frac = ax.transAxes.inverted().transform(ax.transData.transform((x, yy)))[0]
+            room_pt = (1 - frac) * fig.get_figwidth() * 72 * (0.97 - left) - 12
+            right = len(e["tag"]) * 7.5 * 0.55 < room_pt
+            ax.annotate(e["tag"], xy=(x, yy), xytext=(12 if right else -12, 0), textcoords="offset points",
+                        ha="left" if right else "right", va="center",
+                        fontsize=7.5, color=MUTED, zorder=25,
+                        bbox=dict(facecolor="white", edgecolor="none", pad=1.5))
+    present = {AVAILABILITY.get(e["status"], OTHER_AVAIL) for _, e in items}
+    handles = [Line2D([], [], marker=m, linestyle="", markersize=POINT_D, markerfacecolor=GREY, markeredgecolor="white",
+                      label=lab) for lab, m, _ in dict.fromkeys(AVAILABILITY.values()) if (lab, m, _) in present]
+    handles += [Line2D([], [], marker="o", linestyle="", markersize=POINT_D, markerfacecolor=INK, markeredgecolor="white",
+                       label="Filled = printed"),
+                Line2D([], [], marker="o", linestyle="", markersize=POINT_D, markerfacecolor="white", markeredgecolor=INK,
+                       markeredgewidth=1.6, label="Hollow = not printed yet")]
+    ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.13), ncol=len(handles), fontsize=7.5,
+              frameon=False)
+    # fixed margins, so every frame has the same plot area
+    fig.subplots_adjust(left=left, right=0.97, top=0.84, bottom=0.17)
+    out = vp.save_matplotlib(fig, FOCUS_BUILD_DIR, name, bbox_inches=None)[0]
+    plt.close(fig)
+    return out
+
+
+def plot_focus_build(entries, refs):
+    """03f_hybrids_build/: frame 0 empty (axes and section headings), then one entry per frame, section by
+    section (FOCUS_SECTIONS, from each note's `Plot group`), most conductive first within a section.
+    Values, labels, groups and tags come from the notes."""
+    _, _, colours = category_layout(entries)
+    group = [e for e in entries if e["category"] == FOCUS_GROUP and not e["context"]]
+    if not group:
+        warnings.append(f"03f: no entries in '{FOCUS_GROUP}'")
+        return []
+    secs = FOCUS_SECTIONS
+    for e in group:
+        if e["group"] and e["group"] not in secs:
+            warnings.append(f"03f: '{e['label']}' has Plot group '{e['group']}', not in FOCUS_SECTIONS (left out)")
+    left_out = sorted(e["label"] for e in group if e["group"] not in secs)
+    group = [e for e in group if e["group"] in secs]
+    items = [(s, e) for s in secs for e in sorted((e for e in group if e["group"] == s), key=label_x)]
+    vals = [v for e in group for v in (e["lo"], e["hi"]) if v] + [r["lo"] for r in refs]
+    xmin, xmax = min(vals) / 10 ** 0.3, max(vals) * 10 ** 0.6
+    refs = [r for r in refs if xmin <= r["lo"] <= xmax]
+    for old in FOCUS_BUILD_DIR.glob("03f_*.png"):  # names follow the entries, so clear the old frames
+        old.unlink()
+    outs = [plot_focus_png(items, secs, 0, xmin, xmax, refs, colours[FOCUS_GROUP], "03f_00_empty")]
+    for k, (_, e) in enumerate(items, start=1):
+        outs.append(plot_focus_png(items, secs, k, xmin, xmax, refs, colours[FOCUS_GROUP], f"03f_{k:02d}_{slug(e['label'])}"))
+    print(f"Focus (03f, {FOCUS_GROUP}): " + ", ".join(e["label"] for _, e in items)
+          + (f"   left out (group not shown): {', '.join(left_out)}" if left_out else ""))
+    return outs
+
+
 # ---------- main ----------
 def main():
     rows, skipped, unresolved, view = collect()
@@ -654,9 +1310,12 @@ def main():
         return [r for r in rows if plot in r["plots"]]
 
     ov_all, zm_all = pick("Overview"), pick("Zoom")
+    # The metal-side groups feed the overview from all their entries, so the two metal rows match the 03c groups
+    ov_all += [r for r in zm_all if r["category"] in OVERVIEW_ROW_OF and r not in ov_all]
     # Literature entries in the overview only extend their row's span (drawn lighter), never drawn on their own
-    ov = overview_areas([r for r in ov_all if r["type"] != "Band"])
-    ov_bands = [dict(r) for r in ov_all if r["type"] == "Band"]
+    ov = overview_areas([{**r, "category": OVERVIEW_ROW_OF.get(r["category"], r["category"])}
+                         for r in ov_all if r["type"] != "Band"])
+    ov_bands = []  # background bands (insulative / ESD / EMI / ...) removed from the overview on 2026-11-26
     zm = [r for r in zm_all if r["type"] != "Band"
           and (r["hi"] or r["lo"]) >= ZOOM_WINDOW[0] * 0.5 and r["lo"] <= ZOOM_WINDOW[1] * 2]
     outside = sorted(r["note"] for r in zm_all if r["type"] != "Band" and r not in zm)
@@ -675,6 +1334,22 @@ def main():
         outs += [plot_zoom_png(zoom_rows(), zm_bands), plot_html(zoom_rows(), zm_bands, "zoom")]
     if no_row:
         print(f"WARNING: Commercial status without a state-of-the-art row (drawn in its own row): {', '.join(no_row)}")
+
+    n_warn = len(warnings)
+    cat = category_entries(zm)
+    for w in warnings[n_warn:]:
+        print(f"  WARNING: {w}")
+    if cat:
+        cat_refs = [r for r in zm if r["status"] == "Reference"]
+        outs += [plot_categories_png(cat, cat_refs), plot_categories_html(cat, cat_refs)]
+        n_warn = len(warnings)
+        outs += [plot_selected_png(cat, cat_refs), plot_selected_html(cat, cat_refs)]
+        outs += plot_selected_build(cat, cat_refs)
+        outs += plot_ranking_build(cat)
+        outs += plot_focus_build(cat, cat_refs)
+        for w in dict.fromkeys(warnings[n_warn:]):
+            print(f"  WARNING: {w}")
+    print(f"Categories (03c): {len(cat)} entries in {len({e['category'] for e in cat})} groups.")
 
     print(f"Overview: {len(ov)} entries + {len(ov_bands)} bands.  Zoom: {len(zm)} entries + {len(zm_bands)} bands.")
     print(f"Skipped (no value): {len(skipped)}  {', '.join(sorted(skipped))}")

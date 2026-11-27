@@ -10,7 +10,7 @@ Filler loading: n/a
 Size: n/a
 Permeability: n/a
 MOQ: n/a
-Price: n/a
+Price (DKK/kg): n/a
 Status: Identified
 Datasheet: "[[NTN_NIKAMET_AS10.pdf]]"
 Lead time: n/a

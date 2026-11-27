@@ -13,7 +13,7 @@ Thermal conductivity through-plane (W/m·K): n/a
 Thermal conductivity directional standard: n/a
 Size: n/a
 MOQ: n/a
-Price: n/a
+Price (DKK/kg): n/a
 Status: Identified
 Datasheet: "[[Lati3Dlab_LATAMID_12_AM_H2_K_30.pdf]]"
 Lead time: n/a

@@ -1,46 +1,62 @@
 ---
-W Processing temperature: 0.75
-W Shrinkage: 1
-W Fumes: 0.75
-W Moisture: 0.5
-W Printing evidence: 1
-W Soft magnetic availability: 1
-W Surface energy: 0.5
-W Crystallinity: 1
-W Permeability: 1
-W Heat deflection temperature: 0.5
+C Warpage & adhesion: 1
+C Adoption: 0.5
+C Equipment: 0.75
+C Application: 1
+W Thermal expansion: 0.3
+W Crystallinity: 0.3
+W Surface energy: 0.2
+W Shrinkage: 0.2
+W Printing evidence: 0.6
+W Processing temperature: 0.4
+W Chamber: 0.5
+W Fumes: 0.3
+W Moisture: 0.2
+W Permeability: 0.4
+W Soft magnetic availability: 0.4
+W Heat deflection temperature: 0.2
 ---
 ## Matrix
 ![[Unfilled polymer evaluation matrix.base]]
 
 Full assessment of the candidates only. For printability against the reference materials (ABS, PET-G, PLA), without permeability and availability, see [[Unfilled polymer printability comparison]].
 
+## Source
+Good paper for justifying the criteria - https://onlinelibrary.wiley.com/doi/epdf/10.1002/mame.202200197
 # Unfilled polymer printability evaluation criteria
 
 Scores the unfilled polymer matrices of the soft magnetic compounds for pellet extrusion on the Mahor V5. One note per polymer in `notes/`, created by `uv run tools/sync_polymer_notes.py --write` (rerun it after adding compounds; it never overwrites what you wrote).
 
-The weights are the properties above, named exactly like the score properties on the polymer notes. [[Unfilled polymer evaluation matrix.base]] reads them from this note, so change a weight here and every total updates. A criterion with no weight here (or weight 0) is left out of the total. Adding a `W <name>` weight and rerunning the script adds an empty `<name>` property to every polymer note.
+**Weights come in two levels**, both in the properties above, so the categories stay balanced however many criteria each has:
+- `C <category>`: how much the category counts.
+- `W <criterion>`: the criterion's share of its category. The shares in one category add up to 1 (figure 04 warns if they don't).
 
-**Total** = Σ(weight × score), counting only criteria that have a score.
+A criterion's effective weight is C × W (e.g. Thermal expansion: 1 × 0.35 = 0.35). The `W` names match the score properties on the polymer notes; adding a `W <name>` weight and rerunning the sync script adds an empty `<name>` property to every polymer note. A criterion with no weight (or 0) is left out. The bases read the weights from this note, so change one here and every total updates; a new criterion also has to be added to the `total` formula of the bases, with its category's `C`.
 
-**Categories:** each criterion below has a `Category:` line. Figure 04 colours by it: one colour per category, shades within it (darkest = highest weight). Change or add a category here and the figure follows.
-- **Warpage & adhesion** (Shrinkage, Crystallinity, Surface energy): a part warps when its shrinkage stress beats its adhesion to the bed and between layers; low surface energy polymers (PE, PP) are the classic warpers.
-- **Handling** (Fumes, Moisture): what the material needs around the print (ventilation, drying).
-- **Commonality** (Printing evidence, Processing temperature): how established printing it is, and how ordinary a printer it needs.
+**Total** = Σ(C × W × score) in points, counting only criteria that have a score. The maximum is 5 × ΣC over the categories counted (16.25 for the full assessment, 11.25 for the printability comparison). Figure 04 shows each criterion's weight W (its share of the category) and each category's weight C in grey next to the category name.
+
+Category weights: Warpage & adhesion 1 (the main way printing fails); Application 1 (the reason for the matrix); Equipment 0.75 (real cost and effort with the open-frame Mahor: enclosure or heated chamber, dryer, extraction); Adoption 0.5 (the Mahor reaches 400 °C+, so processing temperature rarely blocks a polymer, and printing evidence partly overlaps with commercial availability).
+
+Shares: Warpage & adhesion: Thermal expansion 0.35 (largest single material effect on warpage, Fitzharris 2018), Crystallinity 0.3 (crystallisation shrinkage, not covered by CTE), Surface energy 0.2 (adhesion resists warping), Shrinkage 0.15 (moulding-specific and overlaps the other two). Adoption: Printing evidence 0.6, Processing temperature 0.4. Equipment: Chamber 0.5 (means building hardware), Fumes 0.3 (health, extraction), Moisture 0.2 (a dryer is cheap and common). Application: Permeability 0.4, Soft magnetic availability 0.4, Heat deflection temperature 0.2.
+
+**Categories:** each criterion below has a `Category:` line. Figure 04 colours by it: one colour per category, shades within it (darkest = highest weight). Change or add a category here (with a `C` weight) and the figure follows.
+- **Warpage & adhesion** (Shrinkage, Crystallinity, Thermal expansion, Surface energy): a part warps when its shrinkage stress beats its adhesion to the bed and between layers; low surface energy polymers (PE, PP) are the classic warpers.
+- **Equipment** (Fumes, Moisture, Chamber): what extra equipment the material needs: extraction (Fumes), a dryer (Moisture), an enclosure or heated chamber (Chamber).
+- **Adoption** (Printing evidence, Processing temperature): how established printing it is, and how ordinary a printer it needs.
 - **Application** (Permeability, Soft magnetic availability, Heat deflection temperature): how well it serves as a core matrix; not in the printability comparison.
 
 Every score is read from one value property on the polymer note (named under each criterion), and that value's source goes in the note's `## Sources` section, so each score can be traced back.
 
 **Numerical ranges**: when a materials temperature for example has a range, the midpoint is taken.
 
-**Calculated scores:** Processing temperature, Shrinkage, Moisture, Surface energy, Crystallinity and Heat deflection temperature are calculated by the base from their value property; you only enter the number. A value exactly on a band limit gets the better score (exactly 300 °C scores 4, exactly 1.2 % shrinkage scores 4, exactly 42 mN/m surface energy scores 5). Fumes and Printing evidence are scored on the note; Soft magnetic availability and Max permeability are filled in by the script (the base scores Max permeability).
+**Calculated scores:** Processing temperature, Shrinkage, Moisture, Surface energy, Crystallinity, Heat deflection temperature and Thermal expansion are calculated by the base from their value property; you only enter the number. Chamber is scored on the note from a print guide; Mould temperature is kept for reference only. A value exactly on a band limit gets the better score (exactly 300 °C scores 4, exactly 1.2 % shrinkage scores 4, exactly 42 mN/m surface energy scores 5). Fumes and Printing evidence are scored on the note; Soft magnetic availability and Max permeability are filled in by the script (the base scores Max permeability).
 
 ## Pass/fail
 **Max processing temperature ≤ 500 °C** (the Mahor's rating). A polymer above it is not scored.
 
 # Scoring
 ### Processing temperature
-Category: Commonality
+Category: Adoption
 Value: `Max processing temperature (°C)`, the highest recommended melt temperature on the datasheet. Hotter is harder to print.
 - **5:** ≤ 250 °C
 - **4:** 250–300 °C
@@ -67,14 +83,14 @@ Value: `Crystallinity (%)`, the degree of crystallinity Xc of the unfilled polym
 - **1:** > 55 %
 
 ### Fumes
-Category: Handling
+Category: Equipment
 Scored directly on the note (`Fumes`); the reason goes in `## Sources`, from the safety data sheet (section 10, hazardous decomposition products) or a published emissions study. The values are acquired from a google search.
 - **5:** No notable emissions at processing temperature
 - **3:** Fumes that need ventilation (e.g. ABS → styrene): the manufacturer recommends extraction, or an emissions study measures them
 - **1:** Harmful gases at processing temperature, listed on the safety data sheet (e.g. PVC → HCl, POM → formaldehyde)
 
 ### Moisture
-Category: Handling
+Category: Equipment
 Value: `Water absorption (%)`The data is acquired from https://www.specialchem.com/plastics/guide/water-absorption-24-hours.
 - **5:** ≤ 0.1 %
 - **4:** 0.1–0.5 %
@@ -83,12 +99,30 @@ Value: `Water absorption (%)`The data is acquired from https://www.specialchem.c
 - **1:** > 1.5 %
 
 ### Printing evidence
-Category: Commonality
+Category: Adoption
 Scored directly on the note (`Printing evidence`), the highest level found, with the link in `## Sources`. The material is searched on scholar with addition of 3d printing
 - **5:** Commercial filament (or printing pellets) for extrusion printing exists
 - **3:** Printed in ≥ 2 peer-reviewed papers
 - **2:** Printed in 1 paper
 - **1:** No printing reports found
+
+### Thermal expansion
+Category: Warpage & adhesion
+Value: `CTE (×10⁻⁵ /°C)`, the coefficient of linear thermal expansion of the unfilled polymer, from https://www.specialchem.com/plastics/guide/coefficient-of-linear-thermal-expansion. The table gives a range across grades; the upper end is entered, as a cautious value. A printed part has no mould or packing pressure to hold it, so as each layer cools and contracts against the layers below, stress builds up and the part warps (Sola 2022, section 6.6: https://doi.org/10.1002/mame.202200197). In finite-element simulations of printed parts, CTE had the largest effect of all material properties on warpage, and lowering it lowered warpage by the same factor (Fitzharris et al. 2018: https://doi.org/10.1007/s00170-017-1340-8). CTE covers thermal contraction only; the extra shrinkage from crystallising is covered by Crystallinity. 
+
+Bands: since warpage scales in proportion to CTE (Fitzharris), the bands are equal steps of 3 × 10⁻⁵ /°C, so each step down adds about the same warpage. They span the unfilled polymers in the table (about 3–20 × 10⁻⁵ /°C) and are anchored on the reference materials: PLA and PET-G (8–8.5) print warp-free in an open printer and score 4; ABS (up to 15) is known to warp without an enclosure and scores 2; 5 is for polymers clearly below PLA (≤ 6, e.g. PPS, PPA); 1 is for the high-expansion polymers above ABS (> 15, e.g. PP, PVC, LDPE).
+- **5:** ≤ 6
+- **4:** 6–9
+- **3:** 9–12
+- **2:** 12–15
+- **1:** > 15
+
+### Chamber
+Category: Equipment
+Scored directly on the note (`Chamber`) from the print guide of a filament maker for that polymer (unfilled grade), with the guide linked in `## Sources`. The guide says what the print needs around it: an open printer with a heated bed, an enclosure, or a heated chamber. A filled (e.g. carbon fibre) filament is not used, since fillers reduce warping and so the hardware needed. The Mahor V5 is open-frame, so 5 prints as it is, 3 needs an enclosure to be built and 1 needs a heated chamber
+- **5:** open printer with a heated bed, no enclosure needed
+- **3:** enclosure needed (including guides that recommend one against warping)
+- **1:** heated chamber needed (including for larger or thick parts)
 
 ### Surface energy
 Category: Warpage & adhesion
