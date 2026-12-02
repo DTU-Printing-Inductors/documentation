@@ -4,46 +4,38 @@
     "type": "split",
     "children": [
       {
-        "id": "be8c8e0408e030dc",
+        "id": "fbc9a029424f0f73",
         "type": "tabs",
         "children": [
           {
-            "id": "a3ab33c48d09320a",
-            "type": "leaf",
-            "state": {
-              "type": "pdf",
-              "state": {
-                "file": "pdfs/s40843-022-2220-5-1.pdf",
-                "page": 2,
-                "left": -17,
-                "top": 740,
-                "zoom": 0.8743843192065531
-              },
-              "icon": "lucide-file-text",
-              "title": "s40843-022-2220-5-1"
-            }
-          }
-        ]
-      },
-      {
-        "id": "420fdadced5cd047",
-        "type": "tabs",
-        "children": [
-          {
-            "id": "c2d4ffbc23e6eb0c",
+            "id": "5ac077f2caa50100",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "notes/papers/pengPlasticsHoldingMetallic2023.md",
+                "file": "notes/research directions/Functional material candidates for multi-material cores.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "pengPlasticsHoldingMetallic2023"
+              "title": "Functional material candidates for multi-material cores"
+            }
+          },
+          {
+            "id": "9b0c49b6a6e8baae",
+            "type": "leaf",
+            "state": {
+              "type": "bases",
+              "state": {
+                "file": "TaskNotes/Views/tasks-default.base",
+                "viewName": "Manual Order"
+              },
+              "icon": "tasknotes-simple",
+              "title": "tasks-default"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -259,29 +251,46 @@
       "citation-extended:Show references for current note": false
     }
   },
-  "active": "a3ab33c48d09320a",
+  "active": "9b0c49b6a6e8baae",
   "lastOpenFiles": [
-    "presentations/6/~$Research recap.tmp",
-    "figures/06_hybrids_timeline/06_hybrids_timeline.tmp.png",
-    "figures/05_printability_tree/05g_suitability_tree_weights.tmp.svg",
-    "figures/05_printability_tree/05g_suitability_tree_weights.tmp.png",
-    "figures/05_printability_tree/05f_suitability_tree.tmp.svg",
-    "figures/05_printability_tree/05f_suitability_tree.tmp.png",
-    "figures/05_printability_tree/05e_printability_tree_weights.tmp.svg",
-    "figures/05_printability_tree/05e_printability_tree_weights.tmp.png",
-    "figures/05_printability_tree/05d_printability_tree_adoption.tmp.svg",
-    "figures/05_printability_tree/05d_printability_tree_adoption.tmp.png",
-    "figures/05_printability_tree/05c_printability_tree_equipment.tmp.svg",
-    "figures/04_polymer_scores/04c_top3_comparison.tmp.html",
-    "figures/04_polymer_scores/04b_scores_printability_vs_references.tmp.html",
-    "figures/04_polymer_scores/04a_scores_full_assessment.tmp.html",
-    "figures/03_conductive_feedstocks/03d_feedstock_selected.tmp.html",
-    "figures/03_conductive_feedstocks/03c_feedstock_categories.tmp.html",
-    "figures/03_conductive_feedstocks/03b_feedstock_state_of_the_art.tmp.html",
-    "figures/03_conductive_feedstocks/03a_feedstock_overview.tmp.html",
-    "figures/01_soft_magnetic_bsat_vs_mu/01g_pa6_compounds_table.tmp.html",
-    "figures/01_soft_magnetic_bsat_vs_mu/01f_pa12_compounds_table.tmp.html",
-    "figures/01_soft_magnetic_bsat_vs_mu/01e_grades_per_matrix_bars.tmp.html",
+    "presentations/6_02_12_2026_Research_status/~$Research recap.tmp",
+    "notes/research directions/Functional material candidates for multi-material cores.md",
+    "presentations/6_02_12_2026_Research_status/{84D6137D-72BC-4A49-A4FE-63B8BF2E43C6}.tmp",
+    "notes/research directions/Hard + soft magnetic core.md",
+    "TaskNotes/Views/tasks-default.base",
+    "notes/research directions/Multi-filler magnetic cores.md",
+    "notes/research directions/Functionally gradient material.md",
+    "images/go crazy magnetic core.png",
+    "images/hard+soft magnetic core.png",
+    "images/multi-filler magnetic core.png",
+    "notes/notes/Neosid notes.md",
+    "notes/notes",
+    "notes/hardware/materials/datasheets/manual parsed/Neosid_PFS9.pdf",
+    "notes/hardware/Soft magnetic materials.base",
+    "notes/papers/liuDesignAdditiveManufacturing2018.md",
+    "pdfs/Continuously_Variable_Multi-Permeability_Inductor_for_Improving_the_Efficiency_of_High-Frequency_DCDC_Converter.pdf",
+    "pdfs/Design_and_Additive_Manufacturing_of_Multipermeability_Magnetic_Cores.pdf",
+    "TaskNotes/Tasks/Consider combining more that two materials, so like three of four.md",
+    "TaskNotes/Tasks/Go pickup SIM card from AIT, update email signature with new number.md",
+    "notes/papers/liuContinuouslyVariableMultiPermeability2020.md",
+    "notes/topic/multi-permeability.md",
+    "presentations/6_02_12_2026_Research_status/Research recap.pptx",
+    "presentations/6_02_12_2026_Research_status",
+    "notes/companies/active/MATE Co.md",
+    "notes/companies/pending/Magnet Applications Inc.md",
+    "TaskNotes/Tasks/Setup a scheduled recent news within my field on Claude.md",
+    "TaskNotes/Tasks/Write to Sylvana asking that I regularly make phone calls and would like to get a DTU number.md",
+    "TaskNotes/Tasks/Write to Martina about doing a credit card payment, VAT and if we could have a call.md",
+    "TaskNotes/Tasks/Finish the idea slides, read the Claude chat about piezo and magnetocaloric.md",
+    "TaskNotes/Tasks/Write to Heidi.md",
+    "notes/hardware/materials/unfilled material categories/Unfilled materials printability evaluation criteria.md",
+    "figures/03_conductive_feedstocks/03f_hybrids_build/03f_09_te-am.png",
+    "figures/03_conductive_feedstocks/03f_hybrids_build/03f_09_te-am.tmp.png",
+    "figures/03_conductive_feedstocks/03f_hybrids_build/03f_08_te-im.png",
+    "figures/03_conductive_feedstocks/03f_hybrids_build/03f_08_te-im.tmp.png",
+    "figures/03_conductive_feedstocks/03f_hybrids_build/03f_07_fraunhofer.png",
+    "figures/03_conductive_feedstocks/03f_hybrids_build/03f_07_fraunhofer.tmp.png",
+    "figures/03_conductive_feedstocks/03f_hybrids_build/03f_06_mate-co.png",
     "notes/hardware/Conductive feedstocks/State of the art/Low-melt alloy hybrids timeline.md",
     "notes/papers/pengPlasticsHoldingMetallic2023.md",
     "notes/research directions/Powder-based low-melt alloy composite printing.md",
@@ -289,24 +298,6 @@
     "notes/hardware/Conductive feedstocks/State of the art/Low-melt alloy hybrids/Entries/JST ABS + Sn-Cu-Ni solder + Cu powder.md",
     "notes/hardware/Conductive feedstocks/State of the art/Low-melt alloy hybrids/Entries/SCHULATEC TinCo 50.md",
     "notes/hardware/Conductive feedstocks/State of the art/Low-melt alloy hybrids/Entries/MATE Zn powder + low-melt.md",
-    "notes/hardware/Conductive feedstocks/State of the art/Low-melt alloy hybrids/Entries/Togo Seisakusho and MATE Zn powder + low-melt.md",
-    "notes/hardware/Conductive feedstocks/State of the art/Low-melt alloy hybrids/Entries/Fraunhofer IFAM.md",
-    "notes/hardware/Conductive feedstocks/State of the art/Material choosing criteria.md",
-    "notes/hardware/Conductive feedstocks/State of the art/State-of-the-art evaluation criteria.md",
-    "notes/hardware/Conductive feedstocks/State of the art/Low-melt alloy hybrids/Entries/TE IM.md",
-    "notes/hardware/Conductive feedstocks/State of the art/Low-melt alloy hybrids/Entries/Siemens PA6 + Sn-Zn alloy + Cu fibre.md",
-    "notes/hardware/Conductive feedstocks/State of the art/Low-melt alloy hybrids/Entries/Siemens PPS + Sn-Zn alloy + Cu fibre.md",
-    "notes/hardware/Conductive feedstocks/State of the art/Low-melt alloy hybrids/Entries/TE AM.md",
-    "notes/hardware/Conductive feedstocks/State of the art/Low-melt alloy hybrids/Entries/Tan and Low Ni + SnAgCu printed tracks.md",
-    "notes/hardware/Conductive feedstocks/State of the art/Sintered metals/Virginia Tech Nanosilver ink.md",
-    "notes/hardware/Conductive feedstocks/State of the art/Sintered metals/Sintered metals.md",
-    "notes/hardware/Conductive feedstocks/State of the art/Sintered metals/Markforged Copper.md",
-    "notes/hardware/Conductive feedstocks/State of the art/Metal-filled polymers/RTP EMI 161.md",
-    "notes/hardware/Conductive feedstocks/State of the art/Metal-filled polymers/Multi3D Electrifi Pellets.md",
-    "notes/hardware/Conductive feedstocks/State of the art/Metal-filled polymers/Multi3D Electrifi HT Filament.md",
-    "notes/hardware/Conductive feedstocks/State of the art/Metal-filled polymers/Multi3D Electrifi Filament.md",
-    "notes/hardware/Conductive feedstocks/State of the art/Metal-filled polymers/Metal-filled polymers.md",
-    "notes/hardware/Conductive feedstocks/State of the art/Metal-filled polymers/Lei Ag flake PVB filament.md",
     "Untitled.canvas"
   ]
 }

@@ -102,6 +102,7 @@ ZOOM_ROWS = {
 ZOOM_ROW_ORDER = ["Commercially available", "Research (papers)", "Patents", "Bulk metals"]
 RHO_CU = 1.7241e-8          # Ω·m, 100 % IACS; the state-of-the-art top axis is ρ / RHO_CU
 REF_EMPHASIS = {"copper"}   # reference lines drawn darker (others lighter)
+COPPER_REF = {"lo": RHO_CU, "hi": None}  # overview: the single dashed reference line (also kept inside the x range)
 ZOOM_ROW_COLOURS = {  # colour repeats the row, so availability reads at a glance
     "Commercially available": PALETTE[0],
     "Research (papers)": PALETTE[2],
@@ -444,12 +445,17 @@ def plot_overview_png(entries, bands):
     from matplotlib.patches import Patch, Rectangle
 
     y_of, order = rows_for(entries)
-    xmin, xmax = x_limits(entries + bands)
+    xmin, xmax = x_limits(entries + bands + [COPPER_REF])
+    xmin = min(xmin, ZOOM_WINDOW[0] / 10 ** 0.6)  # room right of the copper line and the box edge
     n_lanes = band_lanes(bands)
     fig, ax = plt.subplots(figsize=(11, 0.55 * (len(order) + n_lanes) + 2.4), dpi=200)
     setup_axes(ax, xmin, xmax, order, n_lanes, OVERVIEW_TITLE, top_axis="resistivity",
                xlabel="Electrical conductivity σ (S/m)")
     draw_bands_png(ax, bands, xmin, xmax, len(order))
+
+    # the only reference: annealed copper (100 % IACS)
+    ax.axvline(RHO_CU, color=INK, linestyle="-", linewidth=1.1, alpha=0.8, zorder=3)
+    ax.text(RHO_CU, -0.42, "Copper ", rotation=90, ha="right", va="top", fontsize=8, color=INK, zorder=31)
 
     # zoom window
     zlo, zhi = ZOOM_WINDOW
@@ -639,7 +645,7 @@ def plot_html(entries, bands, mode):
     y_of, order = rows_for(entries, ROW_ORDER if mode == "overview" else ZOOM_ROW_ORDER)
     n_lanes = band_lanes(bands)
     if mode == "overview":
-        xmin, xmax = x_limits(entries + bands)
+        xmin, xmax = x_limits(entries + bands + [COPPER_REF])
         colour_of = lambda e: ROW_COLOURS.get(e["category"], GREY)
         title, name = OVERVIEW_TITLE, OVERVIEW_NAME
     else:
@@ -652,6 +658,8 @@ def plot_html(entries, bands, mode):
         decades = range(math.ceil(math.log10(xmin)), math.floor(math.log10(xmax)) + 1, 3)
         fig.update_xaxes(title="Electrical conductivity σ (S/m)   (resistivity ρ = 1/σ in the hover)",
                          tickvals=[10 ** d for d in decades], ticktext=[f"10<sup>{-d}</sup>" for d in decades])
+        fig.add_vline(x=RHO_CU, line=dict(color=INK, dash="solid", width=1.5), opacity=0.8,
+                      annotation_text="Copper", annotation_position="bottom")
     if mode == "zoom":
         items = group_labels(entries)
         place_labels(items, lambda e: y_of[e["category"]], xmin, xmax)
@@ -1317,8 +1325,10 @@ def main():
     # The metal-side groups feed the overview from all their entries, so the two metal rows match the 03c groups
     ov_all += [r for r in zm_all if r["category"] in OVERVIEW_ROW_OF and r not in ov_all]
     # Paper and patent entries in the overview only extend their row's span (drawn lighter), never drawn on their own
+    # Bulk metals are not an overview row: the overview has a single copper reference line instead (2026-11-30)
     ov = overview_areas([{**r, "category": OVERVIEW_ROW_OF.get(r["category"], r["category"])}
-                         for r in ov_all if r["type"] != "Band"])
+                         for r in ov_all if r["type"] != "Band" and r["status"] != "Reference"
+                         and r["category"] != "Bulk metals (reference)"])
     ov_bands = []  # background bands (insulative / ESD / EMI / ...) removed from the overview on 2026-11-26
     zm = [r for r in zm_all if r["type"] != "Band"
           and (r["hi"] or r["lo"]) >= ZOOM_WINDOW[0] * 0.5 and r["lo"] <= ZOOM_WINDOW[1] * 2]
