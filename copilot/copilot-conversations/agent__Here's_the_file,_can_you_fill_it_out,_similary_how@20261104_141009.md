@@ -591,7 +591,7 @@ Artis
 " fill out the markdown like the other files
 [Timestamp: 2026/11/04 14:42:11]
 
-**ai**: I filled out [[MATE Co]] in the same layout as the other company notes:
+**ai**: I filled out [[HAWA (MATE Co)]] in the same layout as the other company notes:
 
 - **Company information:** Martina Hansmann at HAWA is the contact, with Kai Wanner on CC. It also has HAWA's address in Monheim, Germany, and says MATE Co is the Japanese manufacturer.
 - **Investigation:** one row on finding them as the supplier of the pellets used in the Cañada et al. paper.
@@ -626,7 +626,7 @@ I can rewrite the bullet to stick to what she wrote, e.g. "Price list for all TS
 **user**: Thanks, I forgot.
 [Timestamp: 2026/11/04 14:47:22]
 
-**ai**: No problem. If you save the price list in the vault, I can link it in [[MATE Co]] and tidy up that bullet.
+**ai**: No problem. If you save the price list in the vault, I can link it in [[HAWA (MATE Co)]] and tidy up that bullet.
 [Timestamp: 2026/11/04 14:47:25]
 
 **user**: Do the same here, here's the email chain "Hi Cassie and Casey,

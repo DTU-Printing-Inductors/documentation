@@ -14,6 +14,7 @@ Research depth: 2 - Products searched
 Scraped: true
 Engagement depth: 1 - Inquiry sent
 Contacts:
+  - kontakt@barlog.de
 ---
 KEBALBLEND M are the hard magnets
 KEBABLEND MW are soft magnets.
@@ -53,9 +54,10 @@ KEBABLEND EC are electrically conductive.
 
 ## Communication
 
-| Timestamp        | Status  | Who? | Type          | Summary                                                                                                                            | Email link                                                      |
-| ---------------- | ------- | ---- | ------------- | ---------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
-| 16:26 09/11/2026 | Waiting | Me   | Initial email | Asking about measurement method, magnetic data for missing entries, and MOQ, price and lead time for the PA12 and PA6 MW variants. | ![[Inquiry from DTU_ KEBABLEND MW soft magnetic compounds.msg]] |
+| Timestamp        | Status    | Who? | Type          | Summary                                                                                                                                                                                                                                                                                                                              | Email link                                                      |
+| ---------------- | --------- | ---- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------- |
+| 16:26 09/11/2026 | Waiting   | Me   | Initial email | Asking about measurement method, magnetic data for missing entries, and MOQ, price and lead time for the PA12 and PA6 MW variants.                                                                                                                                                                                                   | ![[Inquiry from DTU_ KEBABLEND MW soft magnetic compounds.msg]] |
+| 14:05 04/12/2026 | Picked up | Me   | Phone call    | Called to general contact number ([0049 2206 90851-100](tel:+492206%2090851100)). Asked about purchasing magnetic compound. They said to write an email to kontakt@barlog.de. I mentioned that I wrote a while ago, she said she'll forward it. I asked about ordering, if it should go through the Swedish office, she didn't know. |                                                                 |
 
 
 ## Initial email

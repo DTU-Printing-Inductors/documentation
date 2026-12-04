@@ -48,6 +48,10 @@ views:
     groupBy:
       property: status
       direction: DESC
+    groupOrder:
+      - in-progress
+      - open
+      - done
     order:
       - status
       - priority
@@ -69,6 +73,7 @@ views:
         direction: ASC
       - property: formula.daysUntilScheduled
         direction: ASC
+    enableSearch: false
   - type: tasknotesTaskList
     name: All Tasks
     order:
@@ -250,28 +255,31 @@ views:
     sort:
       - property: status
         direction: ASC
-  - type: tasknotesTaskList
-    name: My view
+  - type: table
+    name: Table
+    filters:
+      and:
+        - or:
+            - and:
+                - recurrence.isEmpty()
+                - status != "done"
+            - and:
+                - recurrence.isEmpty() == false
+                - complete_instances.map(date(value).format("YYYY-MM-DD")).contains(today().format("YYYY-MM-DD")) != true
     groupBy:
       property: status
       direction: DESC
     order:
-      - status
-      - priority
-      - due
-      - scheduled
-      - projects
-      - contexts
-      - file.tags
-      - blockedBy
       - file.name
-      - recurrence
-      - complete_instances
-      - file.tasks
+      - priority
+      - scheduled
+      - due
+      - formula.dueIn
+      - projects
     sort:
-      - property: tasknotes_manual_order
-        direction: DESC
       - property: formula.priorityWeight
         direction: DESC
       - property: formula.daysUntilDue
+        direction: ASC
+      - property: formula.daysUntilScheduled
         direction: ASC

@@ -7,8 +7,8 @@ Website:
   - https://www.fluxtrol.com/
 Group: Magnetic compound supplier
 Found:
-Not found:
   - Soft magnetic pellets
+Not found:
 Research depth: 2 - Products searched
 Scraped: false
 Engagement depth: 1 - Inquiry sent

@@ -1,6 +1,6 @@
 ---
 Grade: TS-6S50
-Manufacturer: "[[MATE Co]]"
+Manufacturer: "[[HAWA (MATE Co)]]"
 Supplier:
   - Hawa
 Type: Soft Magnetic

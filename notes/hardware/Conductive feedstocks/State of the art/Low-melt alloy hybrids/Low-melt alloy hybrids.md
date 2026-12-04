@@ -21,3 +21,8 @@ Hardware readiness: 5
 | [[JST ABS + Sn-Cu-Ni solder + Cu powder]]  | Disregarded, patent only                    |
 | [[Togo Seisakusho and MATE Zn powder + low-melt]] | Disregarded, patent only (inquiry to Togo Seisakusho) |
 | [[MATE Zn powder + low-melt]]              | Disregarded, patent only (inquiry to MATE via HAWA) |
+## Interesting papers
+https://pubs.acs.org/aapmcd/article/8/18/16034/5421183/Cold-Extrusion-of-Stretchable-Liquid-Metal-Polymer
+https://pubs.acs.org/aaemdr/article/4/2/1037/5082249/Phase-Change-Polymer-Metal-Composites-with-Tunable
+https://www.expresspolymlett.com/article.php?a=EPL-0006873
+Review!! https://4spepublications.onlinelibrary.wiley.com/doi/epdf/10.1002/pen.24774

@@ -4,25 +4,11 @@
     "type": "split",
     "children": [
       {
-        "id": "fbc9a029424f0f73",
+        "id": "43396529d78ebeae",
         "type": "tabs",
         "children": [
           {
-            "id": "5ac077f2caa50100",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "notes/research directions/Functional material candidates for multi-material cores.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Functional material candidates for multi-material cores"
-            }
-          },
-          {
-            "id": "9b0c49b6a6e8baae",
+            "id": "9eae94ba41267449",
             "type": "leaf",
             "state": {
               "type": "bases",
@@ -33,9 +19,21 @@
               "icon": "tasknotes-simple",
               "title": "tasks-default"
             }
+          },
+          {
+            "id": "218321fee28a3ee5",
+            "type": "leaf",
+            "state": {
+              "type": "bases",
+              "state": {
+                "file": "notes/hardware/Soft magnetic materials.base",
+                "viewName": "View"
+              },
+              "icon": "lucide-table",
+              "title": "Soft magnetic materials"
+            }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -69,7 +67,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "review",
+                "query": "",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -97,7 +95,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 383.5
+    "width": 234.16668701171875
   },
   "right": {
     "id": "99df83c926c4e567",
@@ -222,7 +220,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 732.5,
+    "width": 200,
     "collapsed": true
   },
   "left-ribbon": {
@@ -240,64 +238,66 @@
       "literature-graph:Open citations panel": false,
       "literature-graph:Open literature graph": false,
       "tasknotes:Open mini calendar view": true,
-      "tasknotes:Open calendar view": false,
       "tasknotes:Open tasks view": false,
       "tasknotes:Open agenda view": false,
+      "tasknotes:Open calendar view": false,
       "tasknotes:Open Kanban board": false,
       "tasknotes:Open Pomodoro timer": true,
       "tasknotes:Open Pomodoro statistics": true,
       "tasknotes:Create new task": false,
       "copilot:Open Copilot Agent Chat": false,
-      "citation-extended:Show references for current note": false
+      "citation-extended:Show references for current note": false,
+      "table-editor-obsidian:Advanced Tables Toolbar": false
     }
   },
-  "active": "9b0c49b6a6e8baae",
+  "active": "9eae94ba41267449",
   "lastOpenFiles": [
-    "presentations/6_02_12_2026_Research_status/~$Research recap.tmp",
-    "notes/research directions/Functional material candidates for multi-material cores.md",
-    "presentations/6_02_12_2026_Research_status/{84D6137D-72BC-4A49-A4FE-63B8BF2E43C6}.tmp",
-    "notes/research directions/Hard + soft magnetic core.md",
+    "TaskNotes/Tasks/Open the CAD, start printing the mounts on the XL.md",
+    "notes/companies/active/Toda Kogyo.md",
     "TaskNotes/Views/tasks-default.base",
-    "notes/research directions/Multi-filler magnetic cores.md",
-    "notes/research directions/Functionally gradient material.md",
+    "notes/companies/active/Togo Seisakusho.md",
+    "notes/companies/pending/TODA PLASTIC MAGNET MATERIAL (ZHEJIANG) CORP.md",
+    "notes/companies/pending/Toda Magnequench.md",
+    "notes/companies/active/Erteco (Barlog).md",
+    "notes/hardware/Soft magnetic materials.base",
+    "notes/companies/pending/Jiangmen And Partner's Magnetic Product Co.md",
+    "notes/companies/pending/Magnet Applications Inc.md",
+    "Barlog KEBABLEND MW compounds for research (DTU).msg",
+    "notes/companies/active/Barlog Plastics.md",
+    "notes/companies/active/HAWA (MATE Co).md",
+    "notes/companies/active/Evitron.md",
+    "notes/hardware/materials/datasheets/AI parsed/Barlog_KEBABLEND_MW_39.1500_PA12.pdf",
+    "notes/hardware/orders/All orders.base",
+    "notes/hardware/orders/order notes/2 Connecting Mahor V5 to E3D.md",
+    "E3D toolchanger.md",
+    "notes/hardware/orders/order notes/1 MATE Co soft magnetic.md",
+    "notes/hardware/orders/invoices/1 Mate Co soft magnetic.pdf",
+    "notes/hardware/extruders/E3D toolchanger Mahor V5.md",
+    "notes/hardware/orders/invoices",
+    "notes/hardware/orders/order notes/0 Template.md",
+    "notes/hardware/orders/order notes",
+    "notes/hardware/orders",
+    "TaskNotes/Tasks/Consider swapping out the buildplate and heated bed for a regular size.md",
+    "notes/hardware/extruders/pellet-extruder-V5-M8-STD.pdf",
+    "TaskNotes/Tasks/Work 1h extra.md",
+    "TaskNotes/Tasks/Buy cake for the finance department.md",
+    "copilot/copilot-conversations/agent__Alright,_for_the_todo_list,_can_I_somehow_get_a@20261203_114420.md",
+    "TaskNotes/Tasks/Check whether electrically the Mahor V5 works with the toolchanger.md",
+    "TaskNotes/Tasks/Call Barlog and Toda Koygo about buying the materials (MOQ, lead time and pricing), then after we can ask geometry.md",
+    "notes/research groups/L2EP Lille.md",
+    "notes/hardware/Thermally conductive materials.md",
+    "notes/research directions/MIM feedstocks.md",
+    "notes/research groups/Aminul Islam DTU.md",
+    "figures/02_soft_magnetic_search_sankey/02_search_sankey.tmp.png",
     "images/go crazy magnetic core.png",
     "images/hard+soft magnetic core.png",
     "images/multi-filler magnetic core.png",
-    "notes/notes/Neosid notes.md",
-    "notes/notes",
-    "notes/hardware/materials/datasheets/manual parsed/Neosid_PFS9.pdf",
-    "notes/hardware/Soft magnetic materials.base",
-    "notes/papers/liuDesignAdditiveManufacturing2018.md",
-    "pdfs/Continuously_Variable_Multi-Permeability_Inductor_for_Improving_the_Efficiency_of_High-Frequency_DCDC_Converter.pdf",
-    "pdfs/Design_and_Additive_Manufacturing_of_Multipermeability_Magnetic_Cores.pdf",
-    "TaskNotes/Tasks/Consider combining more that two materials, so like three of four.md",
-    "TaskNotes/Tasks/Go pickup SIM card from AIT, update email signature with new number.md",
-    "notes/papers/liuContinuouslyVariableMultiPermeability2020.md",
-    "notes/topic/multi-permeability.md",
-    "presentations/6_02_12_2026_Research_status/Research recap.pptx",
-    "presentations/6_02_12_2026_Research_status",
-    "notes/companies/active/MATE Co.md",
-    "notes/companies/pending/Magnet Applications Inc.md",
-    "TaskNotes/Tasks/Setup a scheduled recent news within my field on Claude.md",
-    "TaskNotes/Tasks/Write to Sylvana asking that I regularly make phone calls and would like to get a DTU number.md",
-    "TaskNotes/Tasks/Write to Martina about doing a credit card payment, VAT and if we could have a call.md",
-    "TaskNotes/Tasks/Finish the idea slides, read the Claude chat about piezo and magnetocaloric.md",
-    "TaskNotes/Tasks/Write to Heidi.md",
-    "notes/hardware/materials/unfilled material categories/Unfilled materials printability evaluation criteria.md",
     "figures/03_conductive_feedstocks/03f_hybrids_build/03f_09_te-am.png",
     "figures/03_conductive_feedstocks/03f_hybrids_build/03f_09_te-am.tmp.png",
     "figures/03_conductive_feedstocks/03f_hybrids_build/03f_08_te-im.png",
     "figures/03_conductive_feedstocks/03f_hybrids_build/03f_08_te-im.tmp.png",
     "figures/03_conductive_feedstocks/03f_hybrids_build/03f_07_fraunhofer.png",
     "figures/03_conductive_feedstocks/03f_hybrids_build/03f_07_fraunhofer.tmp.png",
-    "figures/03_conductive_feedstocks/03f_hybrids_build/03f_06_mate-co.png",
-    "notes/hardware/Conductive feedstocks/State of the art/Low-melt alloy hybrids timeline.md",
-    "notes/papers/pengPlasticsHoldingMetallic2023.md",
-    "notes/research directions/Powder-based low-melt alloy composite printing.md",
-    "notes/hardware/Conductive feedstocks/State of the art/Low-melt alloy hybrids/Low-melt alloy hybrids.md",
-    "notes/hardware/Conductive feedstocks/State of the art/Low-melt alloy hybrids/Entries/JST ABS + Sn-Cu-Ni solder + Cu powder.md",
-    "notes/hardware/Conductive feedstocks/State of the art/Low-melt alloy hybrids/Entries/SCHULATEC TinCo 50.md",
-    "notes/hardware/Conductive feedstocks/State of the art/Low-melt alloy hybrids/Entries/MATE Zn powder + low-melt.md",
     "Untitled.canvas"
   ]
 }

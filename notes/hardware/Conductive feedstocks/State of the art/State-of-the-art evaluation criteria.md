@@ -8,6 +8,8 @@ W Hardware readiness: 0.75
 ## Matrix
 ![[State-of-the-art category evaluation matrix.base]]
 
+## Papers
+https://advanced.onlinelibrary.wiley.com/doi/10.1002/adem.202101476
 # State-of-the-art evaluation criteria
 
 The weights are the properties above, named exactly like the score properties on the category notes. [[State-of-the-art category evaluation matrix.base]] reads them from this note, so change a weight here and every total updates. A criterion with no weight here (or weight 0) is left out of the total.

@@ -1,0 +1,35 @@
+/* TaskNotes list views (Bases): show Scheduled and Due as two right-hand columns
+   instead of in the metadata line under the task name.
+   Scoped to .tn-bases-items-container so Kanban/Calendar cards are untouched. */
+
+.tn-bases-items-container {
+    --tn-date-col-width: 8.5rem;
+}
+
+/* Reserve room on the right of each card for the two columns */
+.tn-bases-items-container .task-card__content {
+    position: relative;
+    padding-right: calc(2 * var(--tn-date-col-width) + 0.5rem);
+}
+
+/* Pull the two date properties out of the metadata line */
+.tn-bases-items-container .task-card__metadata-property--scheduled,
+.tn-bases-items-container .task-card__metadata-property--due {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: var(--tn-date-col-width);
+    justify-content: flex-start;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+/* Column 1: Scheduled */
+.tn-bases-items-container .task-card__metadata-property--scheduled {
+    right: var(--tn-date-col-width);
+}
+
+/* Column 2: Due / deadline */
+.tn-bases-items-container .task-card__metadata-property--due {
+    right: 0;
+}

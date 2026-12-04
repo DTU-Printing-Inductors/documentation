@@ -1,0 +1,16 @@
+views:
+  - type: table
+    name: View
+    filters:
+      and:
+        - file.inFolder("notes/hardware/orders/order notes")
+    order:
+      - file.name
+      - Order no.
+      - Status
+      - Ordered date
+      - Delivered date
+      - Total (DKK excl. VAT)
+      - Invoice
+      - Supplier
+      - Used in

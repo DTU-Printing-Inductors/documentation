@@ -1,6 +1,6 @@
 ---
 Grade: TS-2J50C
-Manufacturer: "[[MATE Co]]"
+Manufacturer: "[[HAWA (MATE Co)]]"
 Supplier:
   - Hawa
 Type: Soft Magnetic

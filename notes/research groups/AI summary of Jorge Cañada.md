@@ -8,7 +8,7 @@ Status: Draft ready, not sent
 ---
 > [!info] Compiled with Claude on 06/11/2026 from Jorge's papers, PhD thesis, the MATE and Neosid datasheets in this vault, and web sources (listed at the bottom). Values marked ≈ were read off plots.
 
-Related: [[MIT, Luis Fernando Velásquez-García]] · [[canada3DPrintedSoftMagnetic2024]] · [[canadaMagneticFluxGuides2026]] · [[MATE Co]] · [[MATE Co TS-2S50C]] · [[Neosid PFS9]] · [[Mahor]] · [[Print parameter varying multi-permeability]] · [[Functionally gradient material]]
+Related: [[MIT, Luis Fernando Velásquez-García]] · [[canada3DPrintedSoftMagnetic2024]] · [[canadaMagneticFluxGuides2026]] · [[HAWA (MATE Co)]] · [[MATE Co TS-2S50C]] · [[Neosid PFS9]] · [[Mahor]] · [[Print parameter varying multi-permeability]] · [[Functionally gradient material]]
 
 ## Communication
 | Timestamp  | Status | Who? | Type          | Summary                                                                                   | Email link |

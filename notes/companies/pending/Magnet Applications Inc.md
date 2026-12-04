@@ -6,6 +6,7 @@ Location: United Kingdom
 Website:
 Group: Magnetic compound supplier
 Found:
+  - Hard magnet
 Not found:
 Research depth: 0 - Indentified
 Scraped: false
